@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FearDial } from "@/components/home/fear-dial";
+import { fromPrice } from "@/lib/booking/pricing";
 import { MissionGallery, type GalleryShot } from "@/components/mission-gallery";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -15,7 +16,7 @@ import {
   relatedCodes,
   stripShots,
 } from "@/lib/data/mission-detail";
-import { rooms } from "@/lib/data/rooms";
+import { findRoom, playersLabel, rooms } from "@/lib/data/rooms";
 import { interpolate, isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
@@ -39,7 +40,7 @@ export async function generateMetadata({
   const { locale, code } = await params;
   if (!isLocale(locale)) return {};
 
-  const room = rooms.find((entry) => entry.code.toLowerCase() === code.toLowerCase());
+  const room = findRoom(code);
   if (!room) return {};
 
   const dict = await getDictionary(locale);
@@ -59,7 +60,7 @@ export default async function MissionPage({
   const { locale, code } = await params;
   if (!isLocale(locale)) notFound();
 
-  const room = rooms.find((entry) => entry.code.toLowerCase() === code.toLowerCase());
+  const room = findRoom(code);
   if (!room) notFound();
 
   const dict = await getDictionary(locale);
@@ -184,7 +185,7 @@ export default async function MissionPage({
                     href={routes.booking(locale)}
                     className={cn(goldButton, "inline-flex px-7 py-[15px] text-base")}
                   >
-                    {interpolate(m.bookFrom, { price: detail.fromPrice })}
+                    {interpolate(m.bookFrom, { price: fromPrice(room) })}
                   </Link>
                   <Link
                     href={routes.vouchers(locale)}
@@ -201,7 +202,7 @@ export default async function MissionPage({
               <dl className="m-0 mt-1.5 grid grid-cols-2 gap-px border border-edge/20 bg-edge/20 sm:grid-cols-3">
                 <div className={specCell}>
                   <dt className={specLabel}>{m.agents}</dt>
-                  <dd className={cn(specValue, "m-0")}>{room.players}</dd>
+                  <dd className={cn(specValue, "m-0")}>{playersLabel(room)}</dd>
                 </div>
                 <div className={specCell}>
                   <dt className={specLabel}>{m.duration}</dt>
@@ -350,7 +351,7 @@ export default async function MissionPage({
                   </span>
                   <span className="font-mono text-xs text-ink-muted">
                     {interpolate(m.relatedMeta, {
-                      players: entry.players,
+                      players: playersLabel(entry),
                       duration: entry.duration,
                       office:
                         entry.office === "ALTSTADT"
@@ -375,7 +376,7 @@ export default async function MissionPage({
                 {roomCopy.name}
               </span>
               <span className="text-[15px] font-semibold text-ink">
-                {interpolate(m.stickyFrom, { price: detail.fromPrice })}
+                {interpolate(m.stickyFrom, { price: fromPrice(room) })}
               </span>
             </div>
             <Link

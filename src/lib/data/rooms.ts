@@ -28,7 +28,9 @@ export interface Room {
   code: RoomCode;
   tag: RoomTag;
   fear: FearLevel;
-  players: string;
+  /** Team-size bounds. The booking flow clamps and prices against these. */
+  minPlayers: number;
+  maxPlayers: number;
   /** Minutes. `0` for unreleased rooms. */
   duration: number;
   office: Office;
@@ -43,7 +45,8 @@ export const rooms: Room[] = [
     code: "CD-01",
     tag: "ADVENTURE",
     fear: 2,
-    players: "2–6",
+    minPlayers: 2,
+    maxPlayers: 6,
     duration: 60,
     office: "ALTSTADT",
     image: "/img/room-cd01.jpg",
@@ -52,7 +55,8 @@ export const rooms: Room[] = [
     code: "CD-02",
     tag: "ADVENTURE",
     fear: 1,
-    players: "2–7",
+    minPlayers: 2,
+    maxPlayers: 7,
     duration: 60,
     office: "ALTSTADT",
     image: "/img/room-cd02.jpg",
@@ -61,7 +65,8 @@ export const rooms: Room[] = [
     code: "CD-03",
     tag: "ADVENTURE",
     fear: 2,
-    players: "2–5",
+    minPlayers: 2,
+    maxPlayers: 5,
     duration: 75,
     office: "MEDIENHAFEN",
     image: "/img/room-cd03.jpg",
@@ -70,7 +75,8 @@ export const rooms: Room[] = [
     code: "CD-04",
     tag: "ADVENTURE",
     fear: 3,
-    players: "3–7",
+    minPlayers: 3,
+    maxPlayers: 7,
     duration: 90,
     office: "MEDIENHAFEN",
     image: "/img/room-cd04.jpg",
@@ -79,7 +85,8 @@ export const rooms: Room[] = [
     code: "CD-05",
     tag: "HORROR",
     fear: 5,
-    players: "2–6",
+    minPlayers: 2,
+    maxPlayers: 6,
     duration: 60,
     office: "ALTSTADT",
     image: "/img/room-cd05.jpg",
@@ -88,7 +95,8 @@ export const rooms: Room[] = [
     code: "CD-06",
     tag: "HORROR",
     fear: 4,
-    players: "2–4",
+    minPlayers: 2,
+    maxPlayers: 4,
     duration: 75,
     office: "ALTSTADT",
     image: "/img/room-cd06.jpg",
@@ -97,7 +105,8 @@ export const rooms: Room[] = [
     code: "CD-07",
     tag: "HORROR",
     fear: 4,
-    players: "2–6",
+    minPlayers: 2,
+    maxPlayers: 6,
     duration: 60,
     office: "MEDIENHAFEN",
     image: "/img/room-cd07.jpg",
@@ -106,7 +115,8 @@ export const rooms: Room[] = [
     code: "CD-08",
     tag: "COMING_SOON",
     fear: 5,
-    players: "?–?",
+    minPlayers: 2,
+    maxPlayers: 6,
     duration: 0,
     office: "MEDIENHAFEN",
     image: "/img/room-cd08.jpg",
@@ -114,6 +124,15 @@ export const rooms: Room[] = [
     eta: "OCT 2026",
   },
 ];
+
+/** "2–6", or "?–?" while a room is still classified. */
+export function playersLabel(room: Room): string {
+  return room.comingSoon ? "?–?" : `${room.minPlayers}–${room.maxPlayers}`;
+}
+
+export function findRoom(code: string): Room | undefined {
+  return rooms.find((room) => room.code.toLowerCase() === code.toLowerCase());
+}
 
 /** Rooms that can actually be booked — used for the header's mission dropdown. */
 export const bookableRooms = rooms.filter((room) => !room.comingSoon);

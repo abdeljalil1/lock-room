@@ -611,4 +611,253 @@ export const de: Dictionary = {
       },
     },
   },
+
+  booking: {
+    eyebrow: "BUCHUNGSKONSOLE",
+    heading: "RESERVIEREN SIE IHRE MISSION",
+    /** "FREIGABE 46 %" */
+    clearance: "FREIGABE {pct} %",
+    progressLabel: "Buchungsfortschritt",
+    phase1: "PHASE 01 · ZUTEILUNG",
+    phase2: "PHASE 02 · MISSIONSFENSTER",
+    phase3: "PHASE 03 · EINHEIT",
+    phase4: "PHASE 04 · IDENTITÄT",
+    phase5: "PHASE 05 · FINANZIERUNG",
+    phase6: "PHASE 06 · IM EINSATZ",
+
+    stepMission: "Mission",
+    stepDateTime: "Datum & Zeit",
+    stepTeam: "Team & Tarif",
+    stepDetails: "Angaben",
+    stepPayment: "Zahlung",
+    stepConfirmed: "Bestätigt",
+
+    holdLabel: "TERMIN RESERVIERT",
+    holdAria: "Verbleibende Zeit Ihrer Terminreservierung",
+    back: "← Zurück",
+    next1: "Weiter zu Datum & Zeit →",
+    next2: "Weiter zur Teamgröße →",
+    next3: "Weiter zu den Angaben →",
+    next4: "Weiter zur Zahlung →",
+    /** "136 € zahlen & bestätigen" */
+    next5: "{total} € zahlen & bestätigen",
+    hint1: "WÄHLEN SIE EINE MISSION, UM FORTZUFAHREN",
+    hint2: "WÄHLEN SIE TAG & UHRZEIT",
+    hint4: "FÜLLEN SIE DIE PFLICHTFELDER AUS",
+
+    step1: {
+      heading: "1 · BÜRO & MISSION WÄHLEN",
+      officeFilterLabel: "Nach Feldbüro filtern",
+      categoryFilterLabel: "Nach Missionstyp filtern",
+      allOffices: "Alle Büros",
+      allTypes: "Alle Typen",
+      missionListLabel: "Verfügbare Missionen",
+      assigned: "ZUGEWIESEN",
+      fear: "ANGST",
+      /** "ab 28 €" — der Preis des Raums bei vollem Team. */
+      from: "ab {price} €",
+      /** "2–6 AGENTEN · 60 MIN" */
+      meta: "{players} AGENTEN · {duration} MIN",
+      empty: "Keine Mission passt zu diesen Filtern — erweitern Sie Büro oder Typ.",
+    },
+
+    step2: {
+      heading: "2 · DATUM & ZEIT WÄHLEN",
+      change: "Ändern",
+      previousMonth: "Vorheriger Monat",
+      nextMonth: "Nächster Monat",
+      calendarLabel: "Wählen Sie einen Tag",
+      mon: "MO",
+      tue: "DI",
+      wed: "MI",
+      thu: "DO",
+      fri: "FR",
+      sat: "SA",
+      sun: "SO",
+      legendAvailable: "Verfügbar",
+      legendFew: "Wenige Termine frei",
+      legendBooked: "Ausgebucht",
+      legendPast: "Vergangen · außerhalb des Buchungsfensters",
+      dayAvailable: "verfügbar",
+      dayFew: "wenige Termine frei",
+      dayBooked: "ausgebucht",
+      dayPast: "vergangen",
+      dayCutoff: "außerhalb des Buchungsfensters",
+      slotsLabel: "Verfügbare Termine",
+      selectDay: "WÄHLEN SIE OBEN EINEN TAG",
+      slotOpen: "FREI",
+      slotLast: "LETZTER TERMIN",
+      slotBooked: "BELEGT",
+      slotAvailableAria: "verfügbar",
+      slotFewAria: "letzter Termin",
+      slotBookedAria: "belegt",
+      maintenance: "KEINE TERMINE AN DIESEM TAG — RAUM IN WARTUNG",
+      /** "23. JUL versuchen" */
+      tryDay: "{date} versuchen",
+      /** "MISSIONSFENSTER GESICHERT · 22. JULI · 14:30" */
+      locked: "MISSIONSFENSTER GESICHERT · {day} · {time}",
+      loading: "Verfügbarkeit wird geprüft…",
+    },
+
+    step3: {
+      heading: "3 · TEAMGRÖSSE & TARIF",
+      teamSize: "Wie viele Agenten?",
+      decrease: "Ein Agent weniger",
+      increase: "Ein Agent mehr",
+      /** "OPERATION BLACKOUT SETZT 2–6 AGENTEN EIN" */
+      capacity: "{room} SETZT {min}–{max} AGENTEN EIN",
+      /** "Team-Bonus aktiv — 13 € weniger pro Agent als im Duo." */
+      squadBonus: "Team-Bonus aktiv — {saving} € weniger pro Agent als im Duo.",
+      soloHint: "Rekrutieren Sie mehr Agenten — Teams von 6–7 zahlen nur 28 € pro Person.",
+      rateLabel: "Wählen Sie Ihren Tarif",
+      standard: "Standard",
+      standardDesc:
+        "Kostenlose Umbuchung bis 72 Stunden vor dem Termin. Alles, was die meisten Teams brauchen.",
+      flex: "Flex",
+      flexDesc:
+        "Beliebig oft umbuchen, bis 72 Stunden vorher. Kostet 3 € pro Agent extra.",
+      flexSurcharge: "+ 3 € pro Agent",
+      compareShow: "Die beiden Tarife vergleichen",
+      compareHide: "Vergleich ausblenden",
+      compareFeature: "Was Sie bekommen",
+      compareStandard: "Standard",
+      compareFlex: "Flex",
+      compareReschedule: "Umbuchung bis 72 Std. vorher",
+      compareRescheduleStd: "Einmal, kostenlos",
+      compareRescheduleFlex: "Unbegrenzt",
+      compareInside: "Innerhalb von 72 Stunden",
+      compareInsideStd: "Gutschein, im Einzelfall",
+      compareInsideFlex: "Gutschein, garantiert",
+      comparePrice: "Preis pro Agent",
+      comparePriceStd: "Matrixpreis",
+      comparePriceFlex: "Matrixpreis + 3 €",
+    },
+
+    step4: {
+      heading: "4 · ANGABEN ZUM LEITENDEN AGENTEN",
+      intro:
+        "Eine Person ist unsere Kontaktperson für das gesamte Team — meist wer gebucht hat.",
+      name: "Vollständiger Name",
+      namePlaceholder: "Ada Berger",
+      nameError:
+        "Geben Sie den Namen des leitenden Agenten ein — er erscheint auf dem Missionsticket.",
+      email: "E-Mail",
+      emailPlaceholder: "ada@email.com",
+      emailError:
+        "Diese E-Mail sieht unvollständig aus — hierhin senden wir Ticket und QR-Code.",
+      phone: "Telefon",
+      phoneHint: "(nur für den Spieltag)",
+      phonePlaceholder: "+49 170 000 0000",
+      callsign: "Team-Rufname",
+      callsignHint: "(wird auf Ihr Ticket gedruckt)",
+      callsignPlaceholder: "z. B. VELVET FOX",
+      generateCallsign: "Rufnamen generieren",
+      voucher: "Gutschein- oder Agentencode",
+      voucherPlaceholder: "z. B. AGENT10",
+      applyVoucher: "Gutschein einlösen",
+      /** "✓ Code AGENT10 eingelöst — 10 % Rabatt, Sie sparen 14 €." */
+      voucherOk: "Code {code} eingelöst — {percent} % Rabatt, Sie sparen {saving} €.",
+      voucherBad:
+        "Dieser Code ist nicht in unserem System. Prüfen Sie die Schreibweise auf Ihrem Gutschein — Codes haben 7 Zeichen, keine Leerzeichen.",
+      consent:
+        "Ich bin damit einverstanden, dass Cipher Division diese Angaben speichert, um meine Buchung durchzuführen und zu bestätigen, gemäß der Datenschutzerklärung.",
+      consentLinkText: "Datenschutzerklärung",
+      consentError:
+        "Wir benötigen diese Einwilligung, um die Buchung zu verarbeiten — bitte ankreuzen, um fortzufahren.",
+      checksLabel: "Pflichtangaben",
+      checkName: "NAME",
+      checkEmail: "E-MAIL",
+      checkPhone: "TELEFON · OPT",
+      checkConsent: "EINWILLIGUNG",
+    },
+
+    step5: {
+      heading: "5 · ZAHLUNG",
+      methodLabel: "Zahlungsart",
+      card: "Kredit- / Debitkarte",
+      cardSub: "Sofortige Bestätigung",
+      cardBadge: "VISA · MC",
+      paypal: "PayPal",
+      paypalSub: "Mit Ihrem Konto zahlen",
+      paypalBadge: "PAYPAL",
+      giropay: "Giropay",
+      giropaySub: "Deutsche Banküberweisung",
+      giropayBadge: "GIROPAY",
+      cardNumber: "Kartennummer",
+      cardNumberPlaceholder: "4242 4242 4242 4242",
+      expiry: "Gültig bis",
+      expiryPlaceholder: "MM / YY",
+      cvc: "CVC",
+      cvcPlaceholder: "123",
+      demoNote:
+        "Demo-Kasse — es wird nichts abgebucht, und Kartendaten werden weder erfasst noch gesendet.",
+      trustEncrypted: "256-Bit-verschlüsselte Kasse",
+      trustReschedule: "Kostenlose Umbuchung bis 72 Std.",
+      trustInstant: "Sofortige E-Mail-Bestätigung",
+      /** "Zahlung als Ada Berger" */
+      trustPayer: "Zahlung als {name}",
+      payerFallback: "leitender Agent",
+      /** "Ihr Termin um 14:30 wurde soeben von einem anderen Team gebucht." */
+      takenHeading: "Ihr Termin um {time} wurde soeben von einem anderen Team gebucht.",
+      takenBody:
+        "Es wurde nichts abgebucht. Ihre Angaben und Ihr Team sind gespeichert — wählen Sie eine neue Zeit und Sie landen direkt wieder hier.",
+      takenCta: "Neue Zeit wählen",
+    },
+
+    step6: {
+      /** "MISSION BESTÄTIGT · CD-2607-0522" */
+      confirmed: "MISSION BESTÄTIGT · {reference}",
+      /** "22. JULI 2026 · 14:30 · 4 AGENTEN · ALTSTADT" */
+      summary: "{when} · {players} AGENTEN · {office}",
+      /** "RUFNAME · VELVET FOX" */
+      callsign: "RUFNAME · {callsign}",
+      stamp: "FREIGABE ERTEILT",
+      qrLabel: "QR-Code des Tickets",
+      addCalendar: "+ Zum Kalender hinzufügen",
+      share: "Mit Ihrem Team teilen",
+      resend: "Ticket-E-Mail erneut senden",
+      agentNumberLabel: "IHRE AGENTENNUMMER",
+      agentNumberNote: "Heute in die Division aufgenommen",
+      recordLabel: "RAUMREKORD",
+      recordNote: "Schlagen Sie ihn und Ihr Rufname kommt an die Wand",
+      escapeRateLabel: "ERFOLGSQUOTE",
+      escapeRateNote: "der Erstteams schaffen es hinaus",
+      checklistHeading: "CHECKLISTE VOR DER MISSION",
+      /** "Seien Sie 15 Minuten früher in ALTSTADT — Kurze Straße 12." */
+      check1: "Seien Sie 15 Minuten früher in {office} — {address}.",
+      check2: "Bringen Sie den QR-Code oben und einen Lichtbildausweis pro Buchung mit.",
+      check3: "Geschlossene Schuhe. Für Taschen und Jacken stehen Schließfächer bereit.",
+      check4:
+        "Verspätung? Rufen Sie das Feldbüro an — wir halten den Raum, wo es geht.",
+      backHome: "← Zurück zum Hauptquartier",
+    },
+
+    summary: {
+      heading: "MISSIONSMANIFEST",
+      mission: "Mission",
+      office: "Feldbüro",
+      when: "Datum & Zeit",
+      notSelected: "Nicht gewählt",
+      team: "Team",
+      /** "4 Agenten" */
+      agents: "{n} Agenten",
+      rate: "Tarif",
+      rateStandard: "Standard",
+      rateFlex: "Flex",
+      /** "4 × 34 €" */
+      lineItem: "{players} × {per} €",
+      subtotal: "Zwischensumme",
+      /** "Gutschein AGENT10 (−10 %)" */
+      voucherLine: "Gutschein {code} (−{percent} %)",
+      total: "Gesamt",
+      vatNote: "Inkl. MwSt. Keine Buchungsgebühren.",
+    },
+
+    expiry: {
+      eyebrow: "RESERVIERUNG FREIGEGEBEN",
+      heading: "IHRE TERMINRESERVIERUNG IST ABGELAUFEN",
+      body: "Wir haben Ihren Termin 15 Minuten reserviert und dann für andere Teams freigegeben. Mission, Teamgröße und Angaben sind gespeichert — wählen Sie einfach erneut eine Zeit.",
+      cta: "Neue Zeit wählen",
+    },
+  },
 };

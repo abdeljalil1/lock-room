@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { goldButton } from "@/components/ui/styles";
 import { cn } from "@/lib/cn";
 import type { LocationDetail } from "@/lib/data/locations";
-import { rooms } from "@/lib/data/rooms";
+import { playersLabel, rooms } from "@/lib/data/rooms";
 import { interpolate, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
@@ -139,7 +139,7 @@ export async function LocationPage({ locale, location }: LocationPageProps) {
               const meta = room.comingSoon
                 ? interpolate(shared.roomMetaSoon, { eta: room.eta ?? "" })
                 : interpolate(shared.roomMeta, {
-                    players: room.players,
+                    players: playersLabel(room),
                     duration: room.duration,
                     fear: room.fear,
                   });

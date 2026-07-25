@@ -616,4 +616,258 @@ export const fr: Dictionary = {
       },
     },
   },
+
+  booking: {
+    eyebrow: "CONSOLE DE RÉSERVATION",
+    heading: "RÉSERVEZ VOTRE MISSION",
+    /** "HABILITATION 46 %" */
+    clearance: "HABILITATION {pct} %",
+    progressLabel: "Progression de la réservation",
+    phase1: "PHASE 01 · AFFECTATION",
+    phase2: "PHASE 02 · FENÊTRE DE MISSION",
+    phase3: "PHASE 03 · ÉQUIPE",
+    phase4: "PHASE 04 · IDENTITÉ",
+    phase5: "PHASE 05 · FINANCEMENT",
+    phase6: "PHASE 06 · DÉPLOYÉ",
+
+    stepMission: "Mission",
+    stepDateTime: "Date & heure",
+    stepTeam: "Équipe & tarif",
+    stepDetails: "Coordonnées",
+    stepPayment: "Paiement",
+    stepConfirmed: "Confirmé",
+
+    holdLabel: "CRÉNEAU RÉSERVÉ",
+    holdAria: "Temps restant sur votre réservation de créneau",
+    back: "← Retour",
+    next1: "Continuer vers date & heure →",
+    next2: "Continuer vers l'équipe →",
+    next3: "Continuer vers les coordonnées →",
+    next4: "Continuer vers le paiement →",
+    /** "Payer 136 € & confirmer" */
+    next5: "Payer {total} € & confirmer",
+    hint1: "SÉLECTIONNEZ UNE MISSION POUR CONTINUER",
+    hint2: "CHOISISSEZ UN JOUR ET UN CRÉNEAU",
+    hint4: "REMPLISSEZ LES CHAMPS REQUIS",
+
+    step1: {
+      heading: "1 · CHOISIR BUREAU & MISSION",
+      officeFilterLabel: "Filtrer par bureau de terrain",
+      categoryFilterLabel: "Filtrer par type de mission",
+      allOffices: "Tous les bureaux",
+      allTypes: "Tous les types",
+      missionListLabel: "Missions disponibles",
+      assigned: "ASSIGNÉE",
+      fear: "PEUR",
+      /** "à partir de 28 €" — le prix de la salle en équipe complète. */
+      from: "à partir de {price} €",
+      /** "2–6 AGENTS · 60 MIN" */
+      meta: "{players} AGENTS · {duration} MIN",
+      empty:
+        "Aucune mission ne correspond à ces filtres — élargissez le bureau ou le type.",
+    },
+
+    step2: {
+      heading: "2 · CHOISIR DATE & HEURE",
+      change: "Modifier",
+      previousMonth: "Mois précédent",
+      nextMonth: "Mois suivant",
+      calendarLabel: "Choisissez un jour",
+      mon: "LUN",
+      tue: "MAR",
+      wed: "MER",
+      thu: "JEU",
+      fri: "VEN",
+      sat: "SAM",
+      sun: "DIM",
+      legendAvailable: "Disponible",
+      legendFew: "Peu de créneaux",
+      legendBooked: "Complet",
+      legendPast: "Passé · hors période de réservation",
+      dayAvailable: "disponible",
+      dayFew: "peu de créneaux",
+      dayBooked: "complet",
+      dayPast: "passé",
+      dayCutoff: "hors période de réservation",
+      slotsLabel: "Créneaux disponibles",
+      selectDay: "CHOISISSEZ UN JOUR CI-DESSUS",
+      slotOpen: "LIBRE",
+      slotLast: "DERNIER CRÉNEAU",
+      slotBooked: "RÉSERVÉ",
+      slotAvailableAria: "disponible",
+      slotFewAria: "dernier créneau",
+      slotBookedAria: "réservé",
+      maintenance: "AUCUN CRÉNEAU CE JOUR — SALLE EN MAINTENANCE",
+      /** "Essayer le 23 JUIL." */
+      tryDay: "Essayer {date}",
+      /** "FENÊTRE DE MISSION VERROUILLÉE · 22 JUILLET · 14:30" */
+      locked: "FENÊTRE DE MISSION VERROUILLÉE · {day} · {time}",
+      loading: "Vérification des disponibilités…",
+    },
+
+    step3: {
+      heading: "3 · TAILLE D'ÉQUIPE & TARIF",
+      teamSize: "Combien d'agents ?",
+      decrease: "Un agent de moins",
+      increase: "Un agent de plus",
+      /** "OPERATION BLACKOUT DÉPLOIE 2–6 AGENTS" */
+      capacity: "{room} DÉPLOIE {min}–{max} AGENTS",
+      /** "Bonus d'équipe actif — 13 € de moins par agent qu'en duo." */
+      squadBonus: "Bonus d'équipe actif — {saving} € de moins par agent qu'en duo.",
+      soloHint:
+        "Recrutez plus d'agents — les équipes de 6–7 ne paient que 28 € par agent.",
+      rateLabel: "Choisissez votre tarif",
+      standard: "Standard",
+      standardDesc:
+        "Report gratuit jusqu'à 72 heures avant votre créneau. Tout ce dont la plupart des équipes ont besoin.",
+      flex: "Flex",
+      flexDesc:
+        "Reportez autant de fois que vous le souhaitez, jusqu'à 72 heures avant. 3 € par agent en plus.",
+      flexSurcharge: "+ 3 € par agent",
+      compareShow: "Comparer les deux tarifs",
+      compareHide: "Masquer la comparaison",
+      compareFeature: "Ce que vous obtenez",
+      compareStandard: "Standard",
+      compareFlex: "Flex",
+      compareReschedule: "Report avant 72 h",
+      compareRescheduleStd: "Une fois, gratuit",
+      compareRescheduleFlex: "Illimité",
+      compareInside: "À moins de 72 heures",
+      compareInsideStd: "Bon cadeau, au cas par cas",
+      compareInsideFlex: "Bon cadeau, garanti",
+      comparePrice: "Prix par agent",
+      comparePriceStd: "Tarif de la grille",
+      comparePriceFlex: "Tarif de la grille + 3 €",
+    },
+
+    step4: {
+      heading: "4 · COORDONNÉES DE L'AGENT PRINCIPAL",
+      intro:
+        "Une seule personne est notre contact pour toute l'équipe — en général celle qui réserve.",
+      name: "Nom complet",
+      namePlaceholder: "Ada Berger",
+      nameError:
+        "Indiquez le nom de l'agent principal — il figure sur le billet de mission.",
+      email: "E-mail",
+      emailPlaceholder: "ada@email.com",
+      emailError:
+        "Cet e-mail semble incomplet — c'est là que nous envoyons votre billet et votre QR code.",
+      phone: "Téléphone",
+      phoneHint: "(uniquement pour le jour J)",
+      phonePlaceholder: "+49 170 000 0000",
+      callsign: "Indicatif d'équipe",
+      callsignHint: "(imprimé sur votre billet)",
+      callsignPlaceholder: "ex. VELVET FOX",
+      generateCallsign: "Générer un indicatif",
+      voucher: "Code cadeau ou code agent",
+      voucherPlaceholder: "ex. AGENT10",
+      applyVoucher: "Appliquer le code",
+      /** "✓ Code AGENT10 appliqué — 10 % de remise, soit 14 € d'économie." */
+      voucherOk:
+        "Code {code} appliqué — {percent} % de remise, soit {saving} € d'économie.",
+      voucherBad:
+        "Ce code n'est pas dans notre système. Vérifiez l'orthographe sur votre bon — les codes font 7 caractères, sans espace.",
+      consent:
+        "J'accepte que Cipher Division conserve ces informations pour traiter et confirmer ma réservation, conformément à la politique de confidentialité.",
+      consentLinkText: "politique de confidentialité",
+      consentError:
+        "Ce consentement est nécessaire pour traiter la réservation — cochez la case pour continuer.",
+      checksLabel: "Informations requises",
+      checkName: "NOM",
+      checkEmail: "E-MAIL",
+      checkPhone: "TÉLÉPHONE · OPT",
+      checkConsent: "CONSENTEMENT",
+    },
+
+    step5: {
+      heading: "5 · PAIEMENT",
+      methodLabel: "Moyen de paiement",
+      card: "Carte bancaire",
+      cardSub: "Confirmation immédiate",
+      cardBadge: "VISA · MC",
+      paypal: "PayPal",
+      paypalSub: "Payer avec votre compte",
+      paypalBadge: "PAYPAL",
+      giropay: "Giropay",
+      giropaySub: "Virement bancaire allemand",
+      giropayBadge: "GIROPAY",
+      cardNumber: "Numéro de carte",
+      cardNumberPlaceholder: "4242 4242 4242 4242",
+      expiry: "Expiration",
+      expiryPlaceholder: "MM / YY",
+      cvc: "CVC",
+      cvcPlaceholder: "123",
+      demoNote:
+        "Paiement de démonstration — aucun montant n'est prélevé et aucune donnée de carte n'est collectée ni transmise.",
+      trustEncrypted: "Paiement chiffré 256 bits",
+      trustReschedule: "Report gratuit jusqu'à 72 h",
+      trustInstant: "Confirmation immédiate par e-mail",
+      /** "Paiement au nom de Ada Berger" */
+      trustPayer: "Paiement au nom de {name}",
+      payerFallback: "l'agent principal",
+      /** "Votre créneau de 14:30 vient d'être pris par une autre équipe." */
+      takenHeading: "Votre créneau de {time} vient d'être pris par une autre équipe.",
+      takenBody:
+        "Rien n'a été débité. Vos coordonnées et votre équipe sont enregistrées — choisissez un nouveau créneau et vous reviendrez directement ici.",
+      takenCta: "Choisir un nouveau créneau",
+    },
+
+    step6: {
+      /** "MISSION CONFIRMÉE · CD-2607-0522" */
+      confirmed: "MISSION CONFIRMÉE · {reference}",
+      /** "22 JUILLET 2026 · 14:30 · 4 AGENTS · ALTSTADT" */
+      summary: "{when} · {players} AGENTS · {office}",
+      /** "INDICATIF · VELVET FOX" */
+      callsign: "INDICATIF · {callsign}",
+      stamp: "HABILITATION ACCORDÉE",
+      qrLabel: "QR code du billet",
+      addCalendar: "+ Ajouter au calendrier",
+      share: "Partager avec votre équipe",
+      resend: "Renvoyer le billet par e-mail",
+      agentNumberLabel: "VOTRE NUMÉRO D'AGENT",
+      agentNumberNote: "Recruté dans la Division aujourd'hui",
+      recordLabel: "RECORD DE LA SALLE",
+      recordNote: "Battez-le et votre indicatif ira sur le mur",
+      escapeRateLabel: "TAUX D'ÉVASION",
+      escapeRateNote: "des équipes débutantes s'en sortent",
+      checklistHeading: "CHECKLIST AVANT MISSION",
+      /** "Présentez-vous 15 minutes en avance à ALTSTADT — Kurze Straße 12." */
+      check1: "Présentez-vous 15 minutes en avance à {office} — {address}.",
+      check2:
+        "Apportez le QR code ci-dessus et une pièce d'identité avec photo par réservation.",
+      check3:
+        "Chaussures fermées. Des casiers sont prévus pour les sacs et les manteaux.",
+      check4:
+        "En retard ? Appelez le bureau de terrain — nous gardons la salle quand c'est possible.",
+      backHome: "← Retour au quartier général",
+    },
+
+    summary: {
+      heading: "MANIFESTE DE MISSION",
+      mission: "Mission",
+      office: "Bureau de terrain",
+      when: "Date & heure",
+      notSelected: "Non sélectionné",
+      team: "Équipe",
+      /** "4 agents" */
+      agents: "{n} agents",
+      rate: "Tarif",
+      rateStandard: "Standard",
+      rateFlex: "Flex",
+      /** "4 × 34 €" */
+      lineItem: "{players} × {per} €",
+      subtotal: "Sous-total",
+      /** "Code AGENT10 (−10 %)" */
+      voucherLine: "Code {code} (−{percent} %)",
+      total: "Total",
+      vatNote: "TVA incluse. Aucuns frais de réservation.",
+    },
+
+    expiry: {
+      eyebrow: "RÉSERVATION LIBÉRÉE",
+      heading: "VOTRE RÉSERVATION DE CRÉNEAU A EXPIRÉ",
+      body: "Nous avons gardé votre créneau pendant 15 minutes, puis nous l'avons libéré pour d'autres équipes. Votre mission, la taille de votre équipe et vos coordonnées sont enregistrées — choisissez simplement un nouveau créneau.",
+      cta: "Choisir un nouveau créneau",
+    },
+  },
 };

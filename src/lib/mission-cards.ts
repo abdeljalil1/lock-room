@@ -1,6 +1,6 @@
 import type { MissionCard } from "@/components/home/missions";
 
-import { rooms } from "./data/rooms";
+import { playersLabel, rooms } from "./data/rooms";
 import { interpolate, type Locale } from "./i18n/config";
 import type { Dictionary } from "./i18n/dictionaries";
 import { routes } from "./routes";
@@ -27,7 +27,7 @@ export function buildMissionCards(locale: Locale, dict: Dictionary): MissionCard
       hook: copy.hook,
       image: room.image,
       imageAlt: copy.imageAlt,
-      players: room.players,
+      players: playersLabel(room),
       duration: room.duration,
       office: room.office,
       officeLabel:

@@ -19,8 +19,6 @@ export interface MissionDetail {
   /** Average star rating, or `null` when the room has no debriefs yet. */
   rating: number | null;
   reviewCount: number | null;
-  /** From-price per agent, in euros. */
-  fromPrice: number;
   /** True when the dictionary carries `missions.detail[code].briefing`. */
   hasBriefing: boolean;
   /** Number of translated review entries under `missions.detail[code].reviews`. */
@@ -43,7 +41,6 @@ export const stripShots = [
 
 const DEFAULTS = {
   languages: ["EN", "DE", "FR"],
-  fromPrice: 28,
   hasBriefing: false,
   reviewEntries: 0,
   rating: null,
@@ -60,7 +57,6 @@ export const missionDetails: Record<RoomCode, MissionDetail> = {
     hasBriefing: true,
     reviewEntries: 2,
     languages: [...DEFAULTS.languages],
-    fromPrice: DEFAULTS.fromPrice,
   },
   "CD-02": { code: "CD-02", minAge: "10+", difficulty: 2.5, ...DEFAULTS, languages: [...DEFAULTS.languages] },
   "CD-03": { code: "CD-03", minAge: "10+", difficulty: 3.5, ...DEFAULTS, languages: [...DEFAULTS.languages] },
