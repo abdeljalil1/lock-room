@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Design source archive (the extracted folder is kept as reference)
+*.zip
+
+# The design bundle's images are byte-identical to public/img — the copy under
+# public/ is the one the app serves, so don't track both.
+Cipher Division Escape Room/img/

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F5F2EA; color: #1C1A15; font-family: 'Instrument Sans', sans-serif; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+<script src="i18n.js"></script>
+</helmet>
+<dc-import name="SiteHeader" active="locations" hint-size="100%,72px" style="position:sticky;top:0;z-index:200"></dc-import>
+
+<section style="position:relative;min-height:420px;display:flex;align-items:flex-end;overflow:hidden">
+  <div style="position:absolute;inset:0"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="loc-altstadt-hero" src="img/loc-altstadt-hero.jpg" shape="rect" radius="0" placeholder="Altstadt exterior / entrance photo" hint-size="100%,420px"></x-import></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,242,234,0.15) 30%,rgba(245,242,234,0.92) 100%);pointer-events:none"></div>
+  <div style="position:relative;max-width:1440px;width:100%;margin:0 auto;padding:40px clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:10px;pointer-events:none">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">FIELD OFFICE A · EST. 2019</span>
+    <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(40px,6vw,76px);letter-spacing:2px">ALTSTADT HQ</h1>
+    <p style="margin:0;font-size:16px;color:#3A362C;max-width:520px">Four missions behind an unmarked door, two minutes from the Rathaus — hidden in plain sight in the longest bar in the world.</p>
+  </div>
+</section>
+
+<section style="max-width:1440px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+  <div style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">COORDINATES</span>
+    <span style="font-size:17px;font-weight:600">Kurze Straße 12<br>40213 Düsseldorf</span>
+    <a href="tel:+492115550144" style="font-family:'IBM Plex Mono',monospace;font-size:14px">+49 211 555 01 44</a>
+    <a href="mailto:altstadt@cipherdivision.de" style="font-family:'IBM Plex Mono',monospace;font-size:13px">altstadt@cipherdivision.de</a>
+    <div style="margin-top:6px;aspect-ratio:16/9;border:1px dashed rgba(143,111,51,0.35);border-radius:4px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#EDE9DD,#EDE9DD 12px,#E7E2D3 12px,#E7E2D3 24px)">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#6B675C">MAP EMBED · 51.2254° N, 6.7723° E</span>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">HOURS OF OPERATION</span>
+    <div style="display:flex;flex-direction:column;font-family:'IBM Plex Mono',monospace;font-size:13px">
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #E4DECD"><span style="color:#6B675C">MON – THU</span><span>14:00 – 22:00</span></div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #E4DECD"><span style="color:#6B675C">FRIDAY</span><span>12:00 – 23:30</span></div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #E4DECD"><span style="color:#6B675C">SATURDAY</span><span>10:00 – 23:30</span></div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0"><span style="color:#6B675C">SUNDAY</span><span>10:00 – 22:00</span></div>
+    </div>
+    <p style="margin:0;font-size:12.5px;color:#6B675C;line-height:1.6">Last mission starts 90 minutes before close. Public holidays run Saturday hours.</p>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">INFILTRATION ROUTES</span>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.6;color:#3A362C">
+      <span><strong style="color:#1C1A15">U-Bahn:</strong> Heinrich-Heine-Allee (U70–U79), 4 min on foot.</span>
+      <span><strong style="color:#1C1A15">Tram:</strong> 703/706/712–715 to Rathaus, 2 min.</span>
+      <span><strong style="color:#1C1A15">Car:</strong> Parkhaus Altstadt (Grabbeplatz), 3 min — we validate 2 hours for mission bookings.</span>
+      <span><strong style="color:#1C1A15">Bike:</strong> Racks directly outside the unmarked door. Look for the brass plate.</span>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px) clamp(40px,5vw,64px);display:flex;flex-direction:column;gap:20px">
+  <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(28px,3.2vw,42px);letter-spacing:1.5px">MISSIONS AT THIS OFFICE</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+    <sc-for list="{{ rooms }}" as="r" hint-placeholder-count="4">
+      <a href="Mission.dc.html" style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px;color:#1C1A15" style-hover="border-color:rgba(143,111,51,0.45);color:#1C1A15">
+        <span style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C"><span>{{ r.code }}</span><span style="color:{{ r.tagColor }}">{{ r.tag }}</span></span>
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:23px;letter-spacing:1.5px">{{ r.name }}</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B675C">{{ r.meta }}</span>
+      </a>
+    </sc-for>
+  </div>
+  <a href="Booking.dc.html" style="align-self:flex-start;background:linear-gradient(160deg,#DCBA74,#C9A45C 55%,#A07E3B);color:#141008;font-weight:600;font-size:15px;padding:15px 28px;border-radius:4px" style-hover="color:#141008;box-shadow:0 4px 20px rgba(143,111,51,0.4)" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Book at Altstadt HQ</a>
+</section>
+
+<section style="background:#EDE9DD;border-top:1px solid rgba(143,111,51,0.14)">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(16px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:center">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">THE SAFEHOUSE LOUNGE</span>
+      <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(28px,3.2vw,42px);letter-spacing:1.5px">DEBRIEF OVER ALTBIER</h2>
+      <p style="margin:0;font-size:15px;line-height:1.7;color:#3A362C;text-wrap:pretty">Every mission at Altstadt HQ ends in the Safehouse — our in-house lounge with local Altbier on tap, coffee from a roaster two streets over, and your team photo printed as a wanted poster. Stay as long as you like; the next crew enters through a different corridor.</p>
+      <p style="margin:0;font-size:13.5px;color:#6B675C">Open to playing agents only. Group bookings can reserve the whole room.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+      <div style="aspect-ratio:4/3;border:1px solid rgba(143,111,51,0.2);border-radius:5px;overflow:hidden"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="loc-altstadt-lounge-1" src="img/loc-altstadt-lounge-1.jpg" shape="rect" radius="0" placeholder="Lounge photo 1" hint-size="100%,100%"></x-import></div>
+      <div style="aspect-ratio:4/3;border:1px solid rgba(143,111,51,0.2);border-radius:5px;overflow:hidden;transform:translateY(16px)"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="loc-altstadt-lounge-2" src="img/loc-altstadt-lounge-2.jpg" shape="rect" radius="0" placeholder="Lounge photo 2" hint-size="100%,100%"></x-import></div>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return { rooms: [
+      { code: 'CD-01', name: 'OPERATION BLACKOUT', tag: 'ADVENTURE', tagColor: '#7A5C24', meta: '2–6 AGENTS · 60 MIN · FEAR 2/5' },
+      { code: 'CD-02', name: 'THE MIDNIGHT COURIER', tag: 'ADVENTURE', tagColor: '#7A5C24', meta: '2–7 AGENTS · 60 MIN · FEAR 1/5' },
+      { code: 'CD-05', name: 'ASYLUM PROTOCOL', tag: 'HORROR', tagColor: '#A34438', meta: '2–6 AGENTS · 60 MIN · FEAR 5/5' },
+      { code: 'CD-06', name: 'THE ARCHIVIST', tag: 'HORROR', tagColor: '#A34438', meta: '2–4 AGENTS · 75 MIN · FEAR 4/5' }
+    ]};
+  }
+}
+</script>
+</body>
+</html>

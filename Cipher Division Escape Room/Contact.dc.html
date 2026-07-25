@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F5F2EA; color: #1C1A15; font-family: 'Instrument Sans', sans-serif; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+@keyframes cdFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+<script src="i18n.js"></script>
+</helmet>
+<dc-import name="SiteHeader" active="contact" hint-size="100%,72px" style="position:sticky;top:0;z-index:200"></dc-import>
+
+<section style="max-width:1440px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(16px,3vw,40px) clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px">
+  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">SECURE CHANNEL</span>
+  <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(38px,5vw,68px);letter-spacing:2px">MAKE CONTACT</h1>
+  <p style="margin:0;font-size:16px;line-height:1.65;color:#3A362C;max-width:540px">Booking changes, group plans, lost property, press — one form reaches both field offices. We reply within one working day.</p>
+</section>
+
+<div style="max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px) clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:32px;align-items:start">
+  <div style="background:#FFFFFF;color:#1C1A15;border:1px solid #D8D2C2;border-radius:8px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:16px">
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#7A5C24">ENCRYPTED TRANSMISSION FORM</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Name
+          <input type="text" value="{{ cName }}" onChange="{{ setCName }}" placeholder="Your name" style="border:1.5px solid {{ nameBorder }};border-radius:4px;padding:13px 14px;font-size:14.5px;font-family:'Instrument Sans',sans-serif;background:#FFF" style-focus="outline:2px solid #A07E3B;outline-offset:-1px">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Email
+          <input type="email" value="{{ cEmail }}" onChange="{{ setCEmail }}" placeholder="you@email.com" style="border:1.5px solid {{ emailBorder }};border-radius:4px;padding:13px 14px;font-size:14.5px;font-family:'Instrument Sans',sans-serif;background:#FFF" style-focus="outline:2px solid #A07E3B;outline-offset:-1px">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Phone <span style="font-weight:400;color:#6B675C">(optional)</span>
+          <input type="tel" value="{{ cPhone }}" onChange="{{ setCPhone }}" placeholder="+49 …" style="border:1.5px solid #D8D2C2;border-radius:4px;padding:13px 14px;font-size:14.5px;font-family:'Instrument Sans',sans-serif;background:#FFF" style-focus="outline:2px solid #A07E3B;outline-offset:-1px">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Field office
+          <select value="{{ cOffice }}" onChange="{{ setCOffice }}" style="border:1.5px solid #D8D2C2;border-radius:4px;padding:13px 14px;font-size:14.5px;font-family:'Instrument Sans',sans-serif;background:#FFF" style-focus="outline:2px solid #A07E3B;outline-offset:-1px">
+            <option value="ANY">Either / not sure</option>
+            <option value="ALTSTADT">Altstadt HQ</option>
+            <option value="HAFEN">Medienhafen Bureau</option>
+          </select>
+        </label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Message
+        <textarea rows="5" value="{{ cMsg }}" onChange="{{ setCMsg }}" placeholder="What can we help with?" style="border:1.5px solid {{ msgBorder }};border-radius:4px;padding:13px 14px;font-size:14.5px;font-family:'Instrument Sans',sans-serif;background:#FFF;resize:vertical" style-focus="outline:2px solid #A07E3B;outline-offset:-1px"></textarea>
+      </label>
+      <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:13px;line-height:1.6;color:#3A362C;border:1.5px solid {{ consentBorder }};border-radius:5px;padding:13px 15px">
+        <input type="checkbox" checked="{{ cConsent }}" onChange="{{ toggleConsent }}" style="width:20px;height:20px;margin:1px 0 0;accent-color:#7A5C24;flex-shrink:0">
+        <span>I agree that Cipher Division stores this message to answer my request, per the <a href="#">privacy policy</a>.</span>
+      </label>
+      <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+        <span role="alert" style="color:#B33A3A;font-size:13px">Fill in your name, a valid email, a message, and the consent box — then transmit again.</span>
+      </sc-if>
+      <button onClick="{{ send }}" style="min-height:48px;background:#1C1A15;color:#F5F2EA;border:none;border-radius:4px;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:15px;padding:14px;cursor:pointer" style-hover="background:#3A362C" style-focus="outline:2px solid #A07E3B;outline-offset:2px">Transmit message</button>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding:24px 0;animation:cdFadeUp 0.3s ease">
+        <span style="width:56px;height:56px;border-radius:50%;border:2px solid #2F7A46;display:grid;place-items:center;font-size:24px;color:#2F7A46">✓</span>
+        <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:28px;letter-spacing:1px">TRANSMISSION RECEIVED</h2>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:#6B675C">A handler replies within one working day. Urgent day-of-mission issues: call your field office directly — numbers on the right.</p>
+      </div>
+    </sc-if>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+      <div style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.6;color:#3A362C">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">ALTSTADT HQ</span>
+        <span style="color:#1C1A15;font-weight:600;font-size:15px">Kurze Straße 12 · 40213</span>
+        <a href="tel:+492115550144" style="font-family:'IBM Plex Mono',monospace;font-size:13.5px">+49 211 555 01 44</a>
+        <a href="Location-Altstadt.dc.html">Office details →</a>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.6;color:#3A362C">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">MEDIENHAFEN BUREAU</span>
+        <span style="color:#1C1A15;font-weight:600;font-size:15px">Speditionstraße 9 · 40221</span>
+        <a href="tel:+492115550288" style="font-family:'IBM Plex Mono',monospace;font-size:13.5px">+49 211 555 02 88</a>
+        <a href="Location-Hafen.dc.html">Office details →</a>
+      </div>
+    </div>
+    <div style="aspect-ratio:16/7;border:1px dashed rgba(143,111,51,0.35);border-radius:6px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#EDE9DD,#EDE9DD 12px,#E7E2D3 12px,#E7E2D3 24px)">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#6B675C">MAP EMBED · BOTH FIELD OFFICES</span>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">BEFORE YOU WRITE</span>
+      <p style="margin:0;font-size:13.5px;line-height:1.6;color:#3A362C">Most questions — rescheduling, age limits, fear levels, accessibility — are answered in the <a href="Home.dc.html#missions">briefing FAQ</a>. Voucher balance checks go fastest by phone.</p>
+    </div>
+  </div>
+</div>
+
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { cName: '', cEmail: '', cPhone: '', cOffice: 'ANY', cMsg: '', cConsent: false, tried: false, sent: false };
+  renderVals() {
+    const S = this.state, emailOk = /.+@.+\..+/.test(S.cEmail);
+    const err = f => S.tried && !f;
+    return {
+      cName: S.cName, setCName: e => this.setState({ cName: e.target.value }),
+      cEmail: S.cEmail, setCEmail: e => this.setState({ cEmail: e.target.value }),
+      cPhone: S.cPhone, setCPhone: e => this.setState({ cPhone: e.target.value }),
+      cOffice: S.cOffice, setCOffice: e => this.setState({ cOffice: e.target.value }),
+      cMsg: S.cMsg, setCMsg: e => this.setState({ cMsg: e.target.value }),
+      cConsent: S.cConsent, toggleConsent: () => this.setState(s => ({ cConsent: !s.cConsent })),
+      nameBorder: err(S.cName.trim()) ? '#B33A3A' : '#D8D2C2',
+      emailBorder: err(emailOk) ? '#B33A3A' : '#D8D2C2',
+      msgBorder: err(S.cMsg.trim()) ? '#B33A3A' : '#D8D2C2',
+      consentBorder: err(S.cConsent) ? '#B33A3A' : '#E4DECD',
+      formError: S.tried && !(S.cName.trim() && emailOk && S.cMsg.trim() && S.cConsent),
+      sent: S.sent, notSent: !S.sent,
+      send: () => {
+        const ok = S.cName.trim() && emailOk && S.cMsg.trim() && S.cConsent;
+        this.setState({ tried: true, sent: !!ok });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

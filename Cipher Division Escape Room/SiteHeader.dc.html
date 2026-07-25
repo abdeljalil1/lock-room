@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F5F2EA; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+@keyframes cdFadeDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+<script src="i18n.js"></script>
+</helmet>
+<header style="position:sticky;top:0;z-index:200;background:rgba(245,242,234,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(143,111,51,0.18)">
+  <div style="max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:0 clamp(16px,3vw,40px);height:72px">
+    <a href="Home.dc.html" aria-label="Cipher Division home" style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+      <span style="width:34px;height:34px;border:1.5px solid #7A5C24;border-radius:50%;display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:15px;color:#7A5C24;letter-spacing:1px">CD</span>
+      <span style="display:flex;flex-direction:column;line-height:1">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:19px;letter-spacing:3px;color:#1C1A15">CIPHER DIVISION</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2.5px;color:#6B675C;margin-top:3px">DÜSSELDORF FIELD OFFICE</span>
+      </span>
+    </a>
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Main" style="display:flex;align-items:center;gap:2px;margin-left:auto">
+        <sc-for list="{{ nav }}" as="item" hint-placeholder-count="5">
+          <div style="position:relative" onMouseEnter="{{ item.enter }}" onMouseLeave="{{ item.leave }}">
+            <a href="{{ item.href }}" style="display:inline-flex;align-items:center;gap:6px;padding:10px 14px;font-family:'Instrument Sans',sans-serif;font-size:14.5px;font-weight:500;color:{{ item.color }};border-radius:4px" style-hover="color:#7A5C24" style-focus="outline:2px solid #7A5C24;outline-offset:2px">{{ item.label }}<sc-if value="{{ item.hasChildren }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-size:9px;color:#6B675C">▾</span></sc-if></a>
+            <sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:100%;left:0;min-width:250px;background:#FFFFFF;border:1px solid rgba(143,111,51,0.25);border-radius:6px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,0.15);animation:cdFadeDown 0.15s ease">
+                <sc-for list="{{ item.children }}" as="sub" hint-placeholder-count="2">
+                  <a href="{{ sub.href }}" style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 12px;border-radius:4px;color:#1C1A15;font-family:'Instrument Sans',sans-serif;font-size:14px" style-hover="background:rgba(143,111,51,0.1);color:#7A5C24">
+                    <span>{{ sub.label }}</span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675C;letter-spacing:1px">{{ sub.code }}</span>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </nav>
+      <div role="group" aria-label="Language" style="display:flex;border:1px solid rgba(143,111,51,0.3);border-radius:4px;overflow:hidden;flex-shrink:0">
+        <button onClick="{{ setEN }}" aria-pressed="{{ enPressed }}" style="border:none;cursor:pointer;padding:7px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;background:{{ enBg }};color:{{ enColor }}" style-focus="outline:2px solid #7A5C24;outline-offset:-2px">EN</button>
+        <button onClick="{{ setDE }}" aria-pressed="{{ dePressed }}" style="border:none;cursor:pointer;padding:7px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;background:{{ deBg }};color:{{ deColor }}" style-focus="outline:2px solid #7A5C24;outline-offset:-2px">DE</button>
+        <button onClick="{{ setFR }}" aria-pressed="{{ frPressed }}" style="border:none;cursor:pointer;padding:7px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;background:{{ frBg }};color:{{ frColor }}" style-focus="outline:2px solid #7A5C24;outline-offset:-2px">FR</button>
+      </div>
+      <a href="Booking.dc.html" style="flex-shrink:0;background:linear-gradient(160deg,#DCBA74,#C9A45C 55%,#A07E3B);color:#141008;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14px;padding:11px 20px;border-radius:4px;letter-spacing:0.3px;box-shadow:0 2px 12px rgba(143,111,51,0.25)" style-hover="box-shadow:0 4px 18px rgba(143,111,51,0.45);color:#141008" style-focus="outline:2px solid #1C1A15;outline-offset:2px">{{ ctaLabel }}</a>
+    </sc-if>
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="Menu" style="margin-left:auto;width:44px;height:44px;background:none;border:1px solid rgba(143,111,51,0.35);border-radius:4px;cursor:pointer;display:grid;place-items:center;color:#7A5C24;font-size:18px" style-focus="outline:2px solid #7A5C24;outline-offset:2px">{{ burgerGlyph }}</button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:72px 0 0 0;background:#F5F2EA;overflow-y:auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:4px;animation:cdFadeDown 0.2s ease">
+      <sc-for list="{{ mobileNav }}" as="m" hint-placeholder-count="6">
+        <a href="{{ m.href }}" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:8px 12px;border-bottom:1px solid rgba(143,111,51,0.12);color:#1C1A15;font-family:'Big Shoulders Display',sans-serif;font-size:{{ m.size }};letter-spacing:2px;font-weight:{{ m.weight }}">
+          <span>{{ m.label }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675C;letter-spacing:1px">{{ m.code }}</span>
+        </a>
+      </sc-for>
+      <div style="display:flex;gap:12px;margin-top:24px;padding:0 12px;align-items:center">
+        <div role="group" aria-label="Language" style="display:flex;border:1px solid rgba(143,111,51,0.3);border-radius:4px;overflow:hidden">
+          <button onClick="{{ setEN }}" style="border:none;cursor:pointer;padding:12px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;background:{{ enBg }};color:{{ enColor }}">EN</button>
+          <button onClick="{{ setDE }}" style="border:none;cursor:pointer;padding:12px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;background:{{ deBg }};color:{{ deColor }}">DE</button>
+          <button onClick="{{ setFR }}" style="border:none;cursor:pointer;padding:12px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;background:{{ frBg }};color:{{ frColor }}">FR</button>
+        </div>
+        <a href="Booking.dc.html" style="flex:1;text-align:center;background:linear-gradient(160deg,#DCBA74,#C9A45C 55%,#A07E3B);color:#141008;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:15px;padding:14px 20px;border-radius:4px">{{ ctaLabel }}</a>
+      </div>
+    </div>
+  </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: &quot;220px&quot;}, &quot;active&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;home&quot;, &quot;locations&quot;, &quot;rooms&quot;, &quot;booking&quot;, &quot;events&quot;, &quot;contact&quot;], &quot;default&quot;: &quot;home&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Navigation&quot;}}">
+class Component extends DCLogic {
+  state = { lang: 'EN', menuOpen: false, drop: null, isMobile: false };
+  componentDidMount() {
+    if (window.CD_getLang) this.setState({ lang: window.CD_getLang() });
+    else { try { const l = localStorage.getItem('cd-lang'); if (l) this.setState({ lang: l }); } catch (e) {} }
+    this.mq = window.matchMedia('(max-width: 980px)');
+    this.onMq = () => this.setState({ isMobile: this.mq.matches, menuOpen: false });
+    this.mq.addEventListener('change', this.onMq);
+    this.setState({ isMobile: this.mq.matches });
+  }
+  componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  pick(lang) {
+    this.setState({ lang, menuOpen: false });
+    if (window.CD_setLang) window.CD_setLang(lang);
+    else { try { localStorage.setItem('cd-lang', lang); } catch (e) {} }
+  }
+  renderVals() {
+    const lang = this.state.lang, active = this.props.active || '';
+    const T = lang === 'FR' ? {
+      locations: 'Lieux', rooms: 'Missions', booking: 'Réservation', events: 'Événements & Groupes', contact: 'Contact', cta: 'Réserver une mission',
+      altstadt: 'Altstadt — QG', hafen: 'Medienhafen — Bureau', allRooms: 'Toutes les missions', vouchers: 'Chèques-cadeaux', book: 'Réserver'
+    } : lang === 'DE' ? {
+      locations: 'Standorte', rooms: 'Escape Rooms', booking: 'Buchung', events: 'Events & Gruppen', contact: 'Kontakt', cta: 'Mission buchen',
+      altstadt: 'Altstadt — HQ', hafen: 'Medienhafen — Büro', allRooms: 'Alle Missionen', vouchers: 'Gutscheine', book: 'Jetzt buchen'
+    } : {
+      locations: 'Locations', rooms: 'Escape Rooms', booking: 'Booking', events: 'Events & Groups', contact: 'Contact', cta: 'Book a Mission',
+      altstadt: 'Altstadt — HQ', hafen: 'Medienhafen — Bureau', allRooms: 'All missions', vouchers: 'Gift Vouchers', book: 'Book now'
+    };
+    const rooms = [
+      { label: 'Operation Blackout', href: 'Mission.dc.html', code: 'CD-01' },
+      { label: 'The Midnight Courier', href: 'Mission.dc.html', code: 'CD-02' },
+      { label: 'Vault Sieben', href: 'Mission.dc.html', code: 'CD-03' },
+      { label: 'Signal Lost', href: 'Mission.dc.html', code: 'CD-04' },
+      { label: 'Asylum Protocol', href: 'Mission.dc.html', code: 'CD-05' },
+      { label: 'The Archivist', href: 'Mission.dc.html', code: 'CD-06' },
+      { label: 'Dead Frequency', href: 'Mission.dc.html', code: 'CD-07' }
+    ];
+    const defs = [
+      { key: 'locations', label: T.locations, href: 'Location-Altstadt.dc.html', children: [
+        { label: T.altstadt, href: 'Location-Altstadt.dc.html', code: 'LOC-A' },
+        { label: T.hafen, href: 'Location-Hafen.dc.html', code: 'LOC-B' }
+      ]},
+      { key: 'rooms', label: T.rooms, href: 'Home.dc.html#missions', children: rooms },
+      { key: 'booking', label: T.booking, href: 'Booking.dc.html', children: [
+        { label: T.book, href: 'Booking.dc.html', code: 'BK' },
+        { label: T.vouchers, href: 'Vouchers.dc.html', code: 'GV' }
+      ]},
+      { key: 'events', label: T.events, href: 'Events.dc.html', children: [] },
+      { key: 'contact', label: T.contact, href: 'Contact.dc.html', children: [] }
+    ];
+    const nav = defs.map(d => ({
+      label: d.label, href: d.href, children: d.children, hasChildren: d.children.length > 0,
+      open: this.state.drop === d.key && d.children.length > 0,
+      color: active === d.key ? '#7A5C24' : '#1C1A15',
+      enter: () => this.setState({ drop: d.key }),
+      leave: () => this.setState(s => s.drop === d.key ? { drop: null } : null)
+    }));
+    const big = { size: '26px', weight: 600 }, small = { size: '18px', weight: 500 };
+    const mobileNav = [
+      { label: T.rooms, href: 'Home.dc.html#missions', code: 'FILES', ...big },
+      { label: T.cta, href: 'Booking.dc.html', code: 'BK-01', ...big },
+      { label: T.vouchers, href: 'Vouchers.dc.html', code: 'GV-02', ...small },
+      { label: T.events, href: 'Events.dc.html', code: 'EV-03', ...small },
+      { label: T.altstadt, href: 'Location-Altstadt.dc.html', code: 'LOC-A', ...small },
+      { label: T.hafen, href: 'Location-Hafen.dc.html', code: 'LOC-B', ...small },
+      { label: T.contact, href: 'Contact.dc.html', code: 'CT-04', ...small }
+    ];
+    const on = { bg: '#1C1A15', color: '#F5F2EA' }, off = { bg: 'transparent', color: '#6B675C' };
+    return {
+      nav, mobileNav, ctaLabel: T.cta,
+      desktop: !this.state.isMobile, mobile: this.state.isMobile,
+      menuOpen: this.state.menuOpen, burgerGlyph: this.state.menuOpen ? '✕' : '☰',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      setEN: () => this.pick('EN'), setFR: () => this.pick('FR'), setDE: () => this.pick('DE'),
+      enPressed: lang === 'EN', frPressed: lang === 'FR', dePressed: lang === 'DE',
+      enBg: (lang === 'EN' ? on : off).bg, enColor: (lang === 'EN' ? on : off).color,
+      frBg: (lang === 'FR' ? on : off).bg, frColor: (lang === 'FR' ? on : off).color,
+      deBg: (lang === 'DE' ? on : off).bg, deColor: (lang === 'DE' ? on : off).color
+    };
+  }
+}
+</script>
+</body>
+</html>

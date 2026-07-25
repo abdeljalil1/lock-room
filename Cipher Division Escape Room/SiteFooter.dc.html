@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F5F2EA; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+</style>
+<script src="i18n.js"></script>
+</helmet>
+<footer style="background:#E7E2D3;border-top:1px solid rgba(143,111,51,0.18);font-family:'Instrument Sans',sans-serif;color:#6B675C">
+  <div style="max-width:1440px;margin:0 auto;padding:56px clamp(16px,3vw,40px) 28px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:30px;height:30px;border:1.5px solid #7A5C24;border-radius:50%;display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:13px;color:#7A5C24">CD</span>
+          <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:17px;letter-spacing:3px;color:#1C1A15">CIPHER DIVISION</span>
+        </div>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;max-width:280px">Premium escape missions in Düsseldorf. Two field offices, seven active operations. Recruiting agents daily.</p>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <a href="#" aria-label="Instagram" style="width:44px;height:44px;border:1px solid rgba(143,111,51,0.3);border-radius:4px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px" style-hover="border-color:#7A5C24">IG</a>
+          <a href="#" aria-label="TikTok" style="width:44px;height:44px;border:1px solid rgba(143,111,51,0.3);border-radius:4px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px" style-hover="border-color:#7A5C24">TT</a>
+          <a href="#" aria-label="YouTube" style="width:44px;height:44px;border:1px solid rgba(143,111,51,0.3);border-radius:4px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px" style-hover="border-color:#7A5C24">YT</a>
+          <a href="#" aria-label="LinkedIn" style="width:44px;height:44px;border:1px solid rgba(143,111,51,0.3);border-radius:4px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px" style-hover="border-color:#7A5C24">LI</a>
+        </div>
+      </div>
+      <sc-for list="{{ offices }}" as="o" hint-placeholder-count="2">
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.65">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">{{ o.tag }}</span>
+          <span style="color:#1C1A15;font-weight:600;font-size:15px">{{ o.name }}</span>
+          <span>{{ o.addr1 }}<br>{{ o.addr2 }}</span>
+          <a href="tel:{{ o.telRaw }}">{{ o.tel }}</a>
+          <a href="{{ o.mapHref }}">View on map →</a>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px">{{ o.hours1 }}<br>{{ o.hours2 }}</span>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">INTEL BRIEFINGS</span>
+        <p style="margin:0;font-size:13.5px;line-height:1.6">New missions, seasonal operations and agent-only offers. One email a month, no noise.</p>
+        <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid rgba(90,160,110,0.5);background:rgba(90,160,110,0.1);border-radius:4px;padding:12px 14px;font-size:13.5px;color:#2F7A46">Cleared. Your first briefing arrives within the week.</div>
+        </sc-if>
+        <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ subscribe }}" style="display:flex;gap:8px">
+            <input type="email" required placeholder="agent@email.com" aria-label="Email address" value="{{ email }}" onChange="{{ setEmail }}" style="flex:1;min-width:0;background:#FFFFFF;border:1px solid rgba(143,111,51,0.3);border-radius:4px;padding:12px 14px;color:#1C1A15;font-family:'IBM Plex Mono',monospace;font-size:13px" style-focus="outline:2px solid #7A5C24;outline-offset:-1px">
+            <button type="submit" style="background:#C9A45C;color:#141008;border:none;border-radius:4px;padding:12px 16px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:'Instrument Sans',sans-serif" style-hover="background:#DCBA74" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Enlist</button>
+          </form>
+        </sc-if>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <span style="border:1px solid #D8D2C2;border-radius:3px;padding:5px 9px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.5px">VISA</span>
+          <span style="border:1px solid #D8D2C2;border-radius:3px;padding:5px 9px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.5px">MASTERCARD</span>
+          <span style="border:1px solid #D8D2C2;border-radius:3px;padding:5px 9px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.5px">PAYPAL</span>
+          <span style="border:1px solid #D8D2C2;border-radius:3px;padding:5px 9px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.5px">KLARNA</span>
+          <span style="border:1px solid #D8D2C2;border-radius:3px;padding:5px 9px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.5px">GIROPAY</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid #E4DECD;margin-top:44px;padding-top:20px;font-size:12.5px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px">© 2026 CIPHER DIVISION GMBH · DÜSSELDORF</span>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="#" style="color:#6B675C" style-hover="color:#7A5C24">Imprint</a>
+        <a href="#" style="color:#6B675C" style-hover="color:#7A5C24">Privacy</a>
+        <a href="#" style="color:#6B675C" style-hover="color:#7A5C24">Terms</a>
+        <a href="Admin.dc.html" style="color:#6B675C;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px" style-hover="color:#7A5C24">FIELD OFFICE ACCESS</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: &quot;480px&quot;}}">
+class Component extends DCLogic {
+  state = { email: '', subscribed: false };
+  renderVals() {
+    return {
+      offices: [
+        { tag: 'FIELD OFFICE A', name: 'Altstadt HQ', addr1: 'Kurze Straße 12', addr2: '40213 Düsseldorf', tel: '+49 211 555 01 44', telRaw: '+492115550144', mapHref: 'Location-Altstadt.dc.html', hours1: 'MON–THU 14:00–22:00', hours2: 'FRI–SUN 10:00–23:30' },
+        { tag: 'FIELD OFFICE B', name: 'Medienhafen Bureau', addr1: 'Speditionstraße 9', addr2: '40221 Düsseldorf', tel: '+49 211 555 02 88', telRaw: '+492115550288', mapHref: 'Location-Hafen.dc.html', hours1: 'MON–THU 15:00–22:00', hours2: 'FRI–SUN 10:00–23:30' }
+      ],
+      email: this.state.email,
+      setEmail: e => this.setState({ email: e.target.value }),
+      subscribed: this.state.subscribed, notSubscribed: !this.state.subscribed,
+      subscribe: e => { e.preventDefault(); this.setState({ subscribed: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

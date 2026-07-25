@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Paper stack — the site sits on warm off-white, never pure white. */
+  --color-paper: #f5f2ea;
+  --color-paper-alt: #ede9dd;
+  --color-paper-deep: #e7e2d3;
+  --color-paper-warm: #e6dcc4;
+
+  /* Ink */
+  --color-ink: #1c1a15;
+  --color-ink-soft: #3a362c;
+  --color-ink-muted: #6b675c;
+  --color-ink-faint: #5c574b;
+
+  /* Brass — links, eyebrows, dividers. `edge` is the hairline/border hue,
+     always used with an opacity modifier (border-edge/20). */
+  --color-brass: #7a5c24;
+  --color-brass-dark: #5e4517;
+  --color-edge: #8f6f33;
+
+  /* Gold — primary CTA gradient. `gold-ink` is the text colour on top. */
+  --color-gold-light: #dcba74;
+  --color-gold: #c9a45c;
+  --color-gold-deep: #a07e3b;
+  --color-gold-ink: #141008;
+
+  /* Alarm — horror tags, CLASSIFIED stamp */
+  --color-alarm: #b33a3a;
+  --color-alarm-soft: #a34438;
+
+  /* Rules and confirmations */
+  --color-rule: #d8d2c2;
+  --color-rule-soft: #e4decd;
+  --color-success: #2f7a46;
+
+  /* The header collapses to a burger below this width (matches the design's
+     `max-width: 980px` media query). */
+  --breakpoint-desk: 981px;
+
+  --font-display: var(--font-big-shoulders), sans-serif;
+  --font-sans: var(--font-instrument-sans), sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+
+  --animate-pulse-dot: pulse-dot 2s infinite;
+  --animate-fade-up: fade-up 0.7s ease both;
+  --animate-fade-up-fast: fade-up 0.25s ease;
+  --animate-fade-down: fade-down 0.15s ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* The design uses the same fluid inline padding on every full-bleed section. */
+@utility gutter {
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

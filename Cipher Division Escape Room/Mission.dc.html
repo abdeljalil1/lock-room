@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F5F2EA; color: #1C1A15; font-family: 'Instrument Sans', sans-serif; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+@keyframes cdFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+<script src="i18n.js"></script>
+</helmet>
+<dc-import name="SiteHeader" active="rooms" hint-size="100%,72px" style="position:sticky;top:0;z-index:200"></dc-import>
+
+<div style="max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)">
+  <nav aria-label="Breadcrumb" style="padding:18px 0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1.5px;color:#5C574B">
+    <a href="Home.dc.html" style="color:#6B675C">HOME</a> / <a href="Home.dc.html#missions" style="color:#6B675C">CASE FILES</a> / <span style="color:#7A5C24">CD-01</span>
+  </nav>
+
+  <section aria-label="Mission gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div style="position:relative;aspect-ratio:16/10;border:1px solid rgba(143,111,51,0.25);border-radius:6px;overflow:hidden">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ mainSlot }}" src="{{ mainSrc }}" shape="rect" radius="0" placeholder="{{ mainHint }}" hint-size="100%,100%"></x-import>
+        <span style="position:absolute;top:14px;left:14px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;background:rgba(255,255,255,0.9);border:1px solid rgba(143,111,51,0.4);color:#7A5C24;padding:5px 10px;border-radius:2px;pointer-events:none">EVIDENCE {{ mainLabel }}</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.pick }}" aria-label="{{ t.aria }}" aria-pressed="{{ t.selected }}" style="flex:1;height:64px;border-radius:4px;cursor:pointer;background:#FFFFFF;border:1px solid {{ t.border }};color:#6B675C;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px" style-hover="border-color:#7A5C24" style-focus="outline:2px solid #7A5C24;outline-offset:2px">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#6B675C">CASE FILE CD-01</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;padding:4px 9px;border-radius:2px;border:1px solid rgba(143,111,51,0.5);color:#7A5C24">ADVENTURE</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;padding:4px 9px;border-radius:2px;border:1px solid rgba(143,111,51,0.3);color:#6B675C">ALTSTADT HQ</span>
+      </div>
+      <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(40px,5vw,68px);line-height:0.98;letter-spacing:2px">OPERATION BLACKOUT</h1>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="color:#7A5C24;letter-spacing:2px;font-size:14px" aria-label="4.9 out of 5 stars">★★★★★</span>
+        <span style="font-size:13px;color:#6B675C">4.9 · 612 debriefs</span>
+      </div>
+      <p style="margin:0;font-size:16px;line-height:1.7;color:#3A362C;text-wrap:pretty">At 23:47 tonight, the Rheinbank private vault switches to its backup generator for exactly sixty minutes. Our client's asset — a ledger that could end three careers and start one war — sits in deposit box 7. You are the crew. The blackout is your window. When the lights come back, you were never there.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="Booking.dc.html" style="background:linear-gradient(160deg,#DCBA74,#C9A45C 55%,#A07E3B);color:#141008;font-weight:600;font-size:16px;padding:15px 28px;border-radius:4px;box-shadow:0 4px 20px rgba(143,111,51,0.3)" style-hover="box-shadow:0 6px 28px rgba(143,111,51,0.5);color:#141008" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Book this mission — from €28</a>
+        <a href="Vouchers.dc.html" style="border:1px solid rgba(143,111,51,0.4);color:#7A5C24;font-weight:500;font-size:15px;padding:15px 24px;border-radius:4px" style-hover="background:rgba(143,111,51,0.08)">Gift as a voucher</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:rgba(143,111,51,0.2);border:1px solid rgba(143,111,51,0.2);margin-top:6px">
+        <div style="background:#EDE9DD;padding:16px 14px;display:flex;flex-direction:column;gap:5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">AGENTS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px">2–6</span></div>
+        <div style="background:#EDE9DD;padding:16px 14px;display:flex;flex-direction:column;gap:5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">DURATION</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px">60 MIN</span></div>
+        <div style="background:#EDE9DD;padding:16px 14px;display:flex;flex-direction:column;gap:5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">MIN AGE</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px">10+</span></div>
+        <div style="background:#EDE9DD;padding:16px 14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">FEAR LEVEL</span>
+          <svg width="52" height="30" viewBox="0 0 52 30" aria-label="Fear level 2 of 5" role="img"><path d="M4 28 A 22 22 0 0 1 48 28" fill="none" stroke="#D8D2C2" stroke-width="3"></path><path d="M4 28 A 22 22 0 0 1 48 28" fill="none" stroke="#7A5C24" stroke-width="3" stroke-dasharray="27.6 69" stroke-linecap="round"></path><line x1="26" y1="28" x2="26" y2="10" stroke="#1C1A15" stroke-width="2" stroke-linecap="round" transform="rotate(-45 26 28)"></line><circle cx="26" cy="28" r="2.5" fill="#7A5C24"></circle></svg>
+        </div>
+        <div style="background:#EDE9DD;padding:16px 14px;display:flex;flex-direction:column;gap:5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">DIFFICULTY</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px">3.5 / 5</span></div>
+        <div style="background:#EDE9DD;padding:16px 14px;display:flex;flex-direction:column;gap:5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">LANGUAGES</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px">EN · DE · FR</span></div>
+      </div>
+      <div style="border:1px solid rgba(143,111,51,0.2);border-radius:5px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;background:#EDE9DD">
+        <span aria-hidden="true" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#7A5C24;border:1px solid rgba(143,111,51,0.4);border-radius:2px;padding:3px 7px;flex-shrink:0">♿</span>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#6B675C">Fully step-free. One crawl-through has an alternative route; strobe effects can be disabled on request at briefing. Hearing-impaired agents receive all audio intel in print.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Mission briefing" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,64px);padding:clamp(48px,6vw,80px) 0">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">MISSION BRIEFING</span>
+      <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,36px);letter-spacing:1.5px">SIXTY MINUTES OF DARKNESS</h2>
+      <p style="margin:0;font-size:15px;line-height:1.75;color:#3A362C;text-wrap:pretty">You enter through the service corridor as the generator kicks in. From there it's you against the bank's dead-man systems: a pressure-coded floor, a rotary lock nobody has picked in forty years, and a security office that was supposed to be empty. Blackout is our most-booked mission — heist pacing, zero jump scares, and a finale involving a two-tonne vault door that agents talk about for weeks.</p>
+      <p style="margin:0;font-size:15px;line-height:1.75;color:#3A362C;text-wrap:pretty">Built for mixed teams: parallel puzzle tracks mean nobody stands around watching. First-timers escape about half the time. Veterans chase the office record — 41:12, set by a crew of accountants.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">SURVEILLANCE STILLS</span>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div style="aspect-ratio:1;border:1px solid rgba(143,111,51,0.2);border-radius:4px;overflow:hidden"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mission-strip-1" src="img/mission-strip-1.jpg" shape="rect" radius="0" placeholder="Set photo 1" hint-size="100%,100%"></x-import></div>
+        <div style="aspect-ratio:1;border:1px solid rgba(143,111,51,0.2);border-radius:4px;overflow:hidden"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mission-strip-2" src="img/mission-strip-2.jpg" shape="rect" radius="0" placeholder="Set photo 2" hint-size="100%,100%"></x-import></div>
+        <div style="aspect-ratio:1;border:1px solid rgba(143,111,51,0.2);border-radius:4px;overflow:hidden"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mission-strip-3" src="img/mission-strip-3.jpg" shape="rect" radius="0" placeholder="Set photo 3" hint-size="100%,100%"></x-import></div>
+      </div>
+      <div style="border:1px solid rgba(143,111,51,0.2);border-radius:5px;background:#EDE9DD;padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:8px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#6B675C">RECENT DEBRIEFS · CD-01</span>
+        <div style="display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #E4DECD;padding-bottom:12px">
+          <span style="color:#7A5C24;font-size:12px;letter-spacing:2px">★★★★★</span>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#3A362C">"The vault door reveal got an actual gasp out of all six of us. Puzzles are fair — hard, but never random."</p>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5C574B">AGENT T. · JUL 2026</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="color:#7A5C24;font-size:12px;letter-spacing:2px">★★★★★</span>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#3A362C">"Did it as a duo — intense but doable. Game master hints were perfectly timed, never patronising."</p>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5C574B">AGENT R. · JUN 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Related missions" style="padding-bottom:clamp(56px,7vw,90px);display:flex;flex-direction:column;gap:24px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">RELATED CASE FILES</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+      <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+        <a href="Mission.dc.html" style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;color:#1C1A15" style-hover="border-color:rgba(143,111,51,0.45);color:#1C1A15">
+          <span style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C"><span>{{ r.code }}</span><span style="color:{{ r.tagColor }}">{{ r.tag }}</span></span>
+          <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:24px;letter-spacing:1.5px">{{ r.name }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675C">{{ r.meta }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+</div>
+
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+
+<div style="position:sticky;bottom:0;z-index:180;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);border-top:1px solid rgba(143,111,51,0.3);padding:12px clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:16px">
+  <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">OPERATION BLACKOUT</span>
+    <span style="font-size:15px;font-weight:600;color:#1C1A15">From <span style="font-family:'IBM Plex Mono',monospace;color:#7A5C24">€28</span>/agent</span>
+  </div>
+  <a href="Booking.dc.html" style="flex-shrink:0;background:#C9A45C;color:#141008;font-weight:600;font-size:15px;padding:13px 22px;border-radius:4px;min-height:44px;box-sizing:border-box" style-hover="background:#DCBA74;color:#141008" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Check availability</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { shot: 0 };
+  renderVals() {
+    const shots = [
+      { label: 'A-01 VAULT', hint: 'Hero shot — vault door', slot: 'mission-main-1' },
+      { label: 'A-02 CORRIDOR', hint: 'Service corridor set', slot: 'mission-main-2' },
+      { label: 'A-03 OFFICE', hint: 'Security office set', slot: 'mission-main-3' },
+      { label: 'A-04 TEAM', hint: 'Winning team photo wall', slot: 'mission-main-4' }
+    ];
+    const cur = shots[this.state.shot];
+    const mainSrc = "img/" + cur.slot + ".jpg";
+    return {
+      mainSlot: cur.slot, mainSrc, mainHint: cur.hint, mainLabel: cur.label,
+      thumbs: shots.map((s, i) => ({ label: s.label, aria: 'Show ' + s.label, selected: i === this.state.shot,
+        border: i === this.state.shot ? '#7A5C24' : 'rgba(143,111,51,0.2)',
+        pick: () => this.setState({ shot: i }) })),
+      related: [
+        { code: 'CD-03', name: 'VAULT SIEBEN', tag: 'ADVENTURE', tagColor: '#7A5C24', meta: '2–5 AGENTS · 75 MIN · MEDIENHAFEN' },
+        { code: 'CD-02', name: 'THE MIDNIGHT COURIER', tag: 'ADVENTURE', tagColor: '#7A5C24', meta: '2–7 AGENTS · 60 MIN · ALTSTADT' },
+        { code: 'CD-05', name: 'ASYLUM PROTOCOL', tag: 'HORROR', tagColor: '#A34438', meta: '2–6 AGENTS · 60 MIN · ALTSTADT' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

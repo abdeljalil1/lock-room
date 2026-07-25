@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #EFECE3; color: #1C1A15; font-family: 'Instrument Sans', sans-serif; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+@keyframes cdSlideIn { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes cdFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh">
+  <aside style="width:220px;flex-shrink:0;background:#0A0B0D;color:#EDE8DC;display:flex;flex-direction:column;padding:20px 14px;gap:24px">
+    <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;padding:0 8px">
+      <span style="width:30px;height:30px;border:1.5px solid #C9A45C;border-radius:50%;display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:13px;color:#C9A45C">CD</span>
+      <span style="display:flex;flex-direction:column;line-height:1.1"><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;color:#EDE8DC">CIPHER DIVISION</span><span style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:1.5px;color:#9B9484">BACK OFFICE v3.2</span></span>
+    </a>
+    <nav aria-label="Admin" style="display:flex;flex-direction:column;gap:4px">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="3">
+        <button onClick="{{ n.go }}" aria-current="{{ n.current }}" style="display:flex;align-items:center;gap:10px;text-align:left;background:{{ n.bg }};border:none;border-left:3px solid {{ n.edge }};border-radius:0 4px 4px 0;padding:12px 12px;cursor:pointer;color:{{ n.color }};font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:{{ n.weight }}" style-hover="color:#DCBA74" style-focus="outline:2px solid #C9A45C;outline-offset:-2px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5C574B">{{ n.code }}</span>{{ n.label }}
+        </button>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;padding:12px;border:1px solid rgba(201,164,92,0.2);border-radius:5px;display:flex;flex-direction:column;gap:4px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#9B9484">ON DUTY</span>
+      <span style="font-size:13px;font-weight:600">L. Brandt — Handler</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9B9484">Altstadt HQ · Shift ends 22:00</span>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:20px">
+
+  <sc-if value="{{ isCal }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Admin — Bookings calendar" style="display:flex;flex-direction:column;gap:18px;animation:cdFadeUp 0.25s ease">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+        <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:30px;letter-spacing:1px">BOOKINGS · {{ calDate }}</h1>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button onClick="{{ prevDay }}" aria-label="Previous day" style="width:40px;height:40px;border:1px solid #C7BFA9;border-radius:4px;background:#FFF;cursor:pointer;font-size:15px" style-focus="outline:2px solid #A07E3B;outline-offset:2px">←</button>
+          <button onClick="{{ nextDay }}" aria-label="Next day" style="width:40px;height:40px;border:1px solid #C7BFA9;border-radius:4px;background:#FFF;cursor:pointer;font-size:15px" style-focus="outline:2px solid #A07E3B;outline-offset:2px">→</button>
+          <span style="display:flex;gap:14px;margin-left:12px;font-size:12px;color:#6B675C">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#2F7A46"></span>Confirmed</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#C77B21"></span>Unpaid hold</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#B4AD9C"></span>Blocked</span>
+          </span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+        <div style="background:#FFF;border:1px solid #D8D2C2;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">BOOKINGS TODAY</span><span style="font-family:'IBM Plex Mono',monospace;font-size:26px">{{ statBookings }}</span></div>
+        <div style="background:#FFF;border:1px solid #D8D2C2;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">AGENTS EXPECTED</span><span style="font-family:'IBM Plex Mono',monospace;font-size:26px">{{ statAgents }}</span></div>
+        <div style="background:#FFF;border:1px solid #D8D2C2;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">REVENUE (PAID)</span><span style="font-family:'IBM Plex Mono',monospace;font-size:26px;color:#7A5C24">€{{ statRevenue }}</span></div>
+        <div style="background:#FFF;border:1px solid #D8D2C2;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">OCCUPANCY</span><span style="font-family:'IBM Plex Mono',monospace;font-size:26px">{{ statOcc }}%</span></div>
+      </div>
+      <div style="background:#FFF;border:1px solid #D8D2C2;border-radius:6px;overflow-x:auto">
+        <div style="min-width:820px">
+          <div style="display:grid;grid-template-columns:170px repeat(6,1fr);border-bottom:1px solid #E4DECD;background:#FBF9F3">
+            <span style="padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">ROOM</span>
+            <sc-for list="{{ hours }}" as="h" hint-placeholder-count="6"><span style="padding:12px 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675C;text-align:center">{{ h }}</span></sc-for>
+          </div>
+          <sc-for list="{{ calRows }}" as="row" hint-placeholder-count="7">
+            <div style="display:grid;grid-template-columns:170px repeat(6,1fr);border-bottom:1px solid #EFECE3;align-items:stretch">
+              <span style="padding:14px 16px;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:13.5px">{{ row.name }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675C">{{ row.code }} · {{ row.office }}</span></span>
+              <sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="6">
+                <div style="padding:6px;display:flex">
+                  <sc-if value="{{ c.hasBooking }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ c.open }}" style="flex:1;border:none;border-radius:4px;background:{{ c.bg }};color:#FFF;cursor:pointer;padding:8px 6px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;font-family:'Instrument Sans',sans-serif;min-height:44px" style-hover="filter:brightness(1.12)" style-focus="outline:2px solid #1C1A15;outline-offset:1px">
+                      <span style="font-size:12px;font-weight:600;line-height:1.1">{{ c.lead }}</span>
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;opacity:0.85">{{ c.sub }}</span>
+                    </button>
+                  </sc-if>
+                  <sc-if value="{{ c.free }}" hint-placeholder-val="{{ true }}">
+                    <span style="flex:1;border:1px dashed #D8D2C2;border-radius:4px;min-height:44px"></span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isRooms }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Admin — Rooms and pricing" style="display:flex;flex-direction:column;gap:18px;animation:cdFadeUp 0.25s ease">
+      <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:30px;letter-spacing:1px">ROOMS &amp; PRICING</h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px;align-items:start">
+        <div style="background:#FFF;border:1px solid #D8D2C2;border-radius:6px;overflow:hidden">
+          <div style="padding:14px 18px;border-bottom:1px solid #E4DECD;background:#FBF9F3;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">ROOM SCHEDULE STATUS</div>
+          <sc-for list="{{ roomRows }}" as="r" hint-placeholder-count="7">
+            <div style="display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #EFECE3">
+              <button onClick="{{ r.select }}" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:none;cursor:pointer;font-family:'Instrument Sans',sans-serif;padding:0" style-focus="outline:2px solid #A07E3B;outline-offset:2px">
+                <span style="font-weight:{{ r.weight }};font-size:14px;color:{{ r.nameColor }}">{{ r.name }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675C">{{ r.code }} · {{ r.office }} · {{ r.slots }} SLOTS/DAY</span>
+              </button>
+              <button onClick="{{ r.toggle }}" role="switch" aria-checked="{{ r.live }}" aria-label="{{ r.switchAria }}" style="width:46px;height:26px;border-radius:100px;border:1px solid {{ r.swBorder }};background:{{ r.swBg }};cursor:pointer;position:relative;flex-shrink:0;padding:0" style-focus="outline:2px solid #A07E3B;outline-offset:2px">
+                <span style="position:absolute;top:2px;left:{{ r.knobLeft }};width:20px;height:20px;border-radius:50%;background:#FFF;box-shadow:0 1px 3px rgba(0,0,0,0.3);transition:left 0.15s ease"></span>
+              </button>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1px;color:{{ r.statusColor }};width:56px;text-align:right;flex-shrink:0">{{ r.status }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#FFF;border:1px solid #D8D2C2;border-radius:6px;overflow:hidden">
+          <div style="padding:14px 18px;border-bottom:1px solid #E4DECD;background:#FBF9F3;display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">PRICE MATRIX · {{ matrixRoom }}</span>
+            <sc-if value="{{ matrixDirty }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ saveMatrix }}" style="background:#1C1A15;color:#F5F2EA;border:none;border-radius:4px;padding:8px 16px;font-weight:600;font-size:12.5px;cursor:pointer;font-family:'Instrument Sans',sans-serif" style-hover="background:#3A362C" style-focus="outline:2px solid #A07E3B;outline-offset:2px">Save changes</button>
+            </sc-if>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;background:#FBF9F3;border-bottom:1px solid #E4DECD">
+            <span style="padding:10px 18px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">TEAM SIZE</span>
+            <span style="padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">€ / AGENT (STD)</span>
+            <span style="padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">TEAM TOTAL</span>
+          </div>
+          <sc-for list="{{ matrix }}" as="m" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #EFECE3;align-items:center">
+              <span style="padding:12px 18px;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ m.size }} agents</span>
+              <span style="padding:8px 12px"><input type="number" min="10" max="99" value="{{ m.price }}" onChange="{{ m.set }}" aria-label="{{ m.aria }}" style="width:72px;border:1.5px solid #D8D2C2;border-radius:4px;padding:9px 10px;font-family:'IBM Plex Mono',monospace;font-size:14px;background:#FFF" style-focus="outline:2px solid #A07E3B;outline-offset:-1px"></span>
+              <span style="padding:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7A5C24">€{{ m.total }}</span>
+            </div>
+          </sc-for>
+          <p style="margin:0;padding:14px 18px;font-size:12.5px;color:#6B675C;line-height:1.6">Flex rate adds a flat €3/agent on top. Changes apply to new bookings only — existing bookings keep their price.</p>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+  </main>
+</div>
+
+<sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:300;background:rgba(28,26,21,0.45)" onClick="{{ closeDrawer }}"></div>
+  <aside role="dialog" aria-modal="true" aria-label="Booking detail" data-screen-label="Admin — Booking drawer" style="position:fixed;top:0;right:0;bottom:0;z-index:310;width:min(440px,94vw);background:#FFF;box-shadow:-20px 0 60px rgba(0,0,0,0.3);display:flex;flex-direction:column;animation:cdSlideIn 0.25s ease;overflow-y:auto">
+    <div style="padding:20px 24px;border-bottom:1px solid #E4DECD;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;background:#0A0B0D;color:#EDE8DC">
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#C9A45C">{{ dRef }} · {{ dStatus }}</span>
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:24px;letter-spacing:1px">{{ dRoom }}</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9B9484">{{ dWhen }}</span>
+      </div>
+      <button onClick="{{ closeDrawer }}" aria-label="Close" style="width:40px;height:40px;border:1px solid rgba(201,164,92,0.4);border-radius:4px;background:none;color:#EDE8DC;cursor:pointer;font-size:14px;flex-shrink:0" style-focus="outline:2px solid #C9A45C;outline-offset:2px">✕</button>
+    </div>
+    <div style="padding:22px 24px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:14px">
+        <div style="display:flex;justify-content:space-between"><span style="color:#6B675C">Lead agent</span><span style="font-weight:600">{{ dLead }}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#6B675C">Email</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px">{{ dEmail }}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#6B675C">Phone</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px">{{ dPhone }}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#6B675C">Rate</span><span style="font-weight:600">{{ dRate }}</span></div>
+      </div>
+      <div style="border:1px solid #E4DECD;border-radius:5px;padding:16px;display:flex;flex-direction:column;gap:12px;background:#FBF9F3">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:14px;font-weight:600">Participants</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button onClick="{{ dDec }}" disabled="{{ dDecDis }}" aria-label="Fewer participants" style="width:40px;height:40px;border-radius:4px;border:1.5px solid #C7BFA9;background:#FFF;font-size:17px;cursor:pointer;color:{{ dDecColor }}" style-focus="outline:2px solid #A07E3B;outline-offset:2px">−</button>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:20px;min-width:28px;text-align:center">{{ dPlayers }}</span>
+            <button onClick="{{ dInc }}" disabled="{{ dIncDis }}" aria-label="More participants" style="width:40px;height:40px;border-radius:4px;border:1.5px solid #C7BFA9;background:#FFF;font-size:17px;cursor:pointer;color:{{ dIncColor }}" style-focus="outline:2px solid #A07E3B;outline-offset:2px">+</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;color:#6B675C"><span>New total ({{ dPlayers }} × €{{ dPer }})</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#7A5C24">€{{ dTotal }}</span></div>
+        <span style="font-size:12px;color:#6B675C">Difference is charged / refunded to the original payment method on save.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button onClick="{{ dResend }}" style="min-height:46px;border:1.5px solid #1C1A15;background:none;border-radius:4px;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14px;cursor:pointer;color:#1C1A15" style-hover="background:#F5F2EA" style-focus="outline:2px solid #A07E3B;outline-offset:2px">Resend ticket email</button>
+        <sc-if value="{{ dNotRefunding }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ dAskRefund }}" style="min-height:46px;border:1.5px solid #B33A3A;background:none;border-radius:4px;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14px;cursor:pointer;color:#B33A3A" style-hover="background:#FBEFED" style-focus="outline:2px solid #B33A3A;outline-offset:2px">Refund to voucher…</button>
+        </sc-if>
+        <sc-if value="{{ dRefunding }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1.5px solid #B33A3A;border-radius:5px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FBEFED">
+            <span style="font-size:13.5px;line-height:1.55;color:#5C3A33">Cancels the booking and issues a <strong>€{{ dTotal }} voucher</strong> (3-year validity) to {{ dEmail }}. The slot reopens immediately.</span>
+            <div style="display:flex;gap:8px">
+              <button onClick="{{ dConfirmRefund }}" style="flex:1;min-height:44px;border:none;background:#B33A3A;color:#FFF;border-radius:4px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:'Instrument Sans',sans-serif" style-hover="background:#9C2F2F" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Confirm refund</button>
+              <button onClick="{{ dCancelRefund }}" style="flex:1;min-height:44px;border:1.5px solid #C7BFA9;background:none;border-radius:4px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:'Instrument Sans',sans-serif" style-focus="outline:2px solid #A07E3B;outline-offset:2px">Keep booking</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#6B675C">INTERNAL NOTES</span>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#3A362C;border:1px solid #E4DECD;border-radius:4px;padding:12px;background:#FBF9F3">{{ dNote }}</p>
+      </div>
+    </div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ toastVisible }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:400;background:#1C1A15;color:#EDE8DC;border:1px solid rgba(201,164,92,0.4);border-radius:5px;padding:13px 22px;font-size:14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,0.35);animation:cdFadeUp 0.25s ease">
+    <span style="color:#2F9E5B">✓</span>{{ toastMsg }}
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;1440px&quot;, &quot;height&quot;: &quot;900px&quot;}}">
+class Component extends DCLogic {
+  state = {
+    view: 'CAL', dayOff: 0, drawer: null, drawerPlayers: 4, refunding: false,
+    toast: null, matrixRoom: 'CD-01', matrixDirty: false,
+    prices: { 2: 42, 3: 38, 4: 34, 5: 31, 6: 29, 7: 28 },
+    roomLive: { 'CD-01': true, 'CD-02': true, 'CD-03': true, 'CD-04': true, 'CD-05': true, 'CD-06': false, 'CD-07': true }
+  };
+  componentWillUnmount() { clearTimeout(this.toastT); }
+  showToast(msg) {
+    clearTimeout(this.toastT);
+    this.setState({ toast: msg });
+    this.toastT = setTimeout(() => this.setState({ toast: null }), 3200);
+  }
+  rooms() {
+    return [
+      { code: 'CD-01', name: 'Operation Blackout', office: 'ALT', slots: 8 },
+      { code: 'CD-02', name: 'The Midnight Courier', office: 'ALT', slots: 8 },
+      { code: 'CD-03', name: 'Vault Sieben', office: 'HAF', slots: 6 },
+      { code: 'CD-04', name: 'Signal Lost', office: 'HAF', slots: 5 },
+      { code: 'CD-05', name: 'Asylum Protocol', office: 'ALT', slots: 8 },
+      { code: 'CD-06', name: 'The Archivist', office: 'ALT', slots: 6 },
+      { code: 'CD-07', name: 'Dead Frequency', office: 'HAF', slots: 8 }
+    ];
+  }
+  bookings(dayOff) {
+    const leads = ['A. Berger', 'M. Okafor', 'S. Weiss', 'T. Nguyen', 'J. Fischer', 'L. Costa', 'K. Yamada', 'R. Steiner', 'D. Krupp', 'E. Novak'];
+    const out = {};
+    this.rooms().forEach((r, ri) => {
+      out[r.code] = {};
+      for (let h = 0; h < 6; h++) {
+        const seed = (ri * 13 + h * 7 + dayOff * 5) % 17;
+        if (seed < 7) {
+          const players = 2 + ((ri + h + dayOff) % 6);
+          out[r.code][h] = {
+            lead: leads[(ri * 3 + h + dayOff) % 10], players,
+            status: seed < 5 ? 'CONFIRMED' : 'HOLD',
+            rate: seed % 3 === 0 ? 'Flex' : 'Standard',
+            ref: 'CD-26' + (19 + dayOff) + '-' + r.code.slice(3) + h
+          };
+        } else if (seed === 8) out[r.code][h] = { blocked: true };
+      }
+    });
+    return out;
+  }
+  renderVals() {
+    const S = this.state, R = this.rooms();
+    const hours = ['14:00', '15:30', '17:00', '18:30', '20:00', '21:30'];
+    const dates = ['SAT JUL 19', 'SUN JUL 20', 'MON JUL 21', 'TUE JUL 22'];
+    const B = this.bookings(S.dayOff);
+    let nBook = 0, nAgents = 0, revenue = 0, cells = 0, used = 0;
+    const calRows = R.map(r => ({
+      name: r.name, code: r.code, office: r.office,
+      cells: hours.map((h, hi) => {
+        const b = B[r.code][hi]; cells++;
+        if (b && !b.blocked) {
+          nBook++; nAgents += b.players; used++;
+          const per = this.state.prices[b.players] || 30;
+          if (b.status === 'CONFIRMED') revenue += per * b.players;
+          return { hasBooking: true, free: false,
+            lead: b.lead, sub: b.players + ' AGENTS · ' + b.status,
+            bg: b.status === 'CONFIRMED' ? '#2F7A46' : '#C77B21',
+            open: () => this.setState({ drawer: { ...b, room: r.name, time: h }, drawerPlayers: b.players, refunding: false }) };
+        }
+        if (b && b.blocked) { used++; return { hasBooking: true, free: false, lead: 'BLOCKED', sub: 'MAINTENANCE', bg: '#B4AD9C', open: () => {} }; }
+        return { hasBooking: false, free: true };
+      })
+    }));
+    const navItems = [
+      { k: 'CAL', code: '01', label: 'Bookings calendar' },
+      { k: 'ROOMS', code: '02', label: 'Rooms & pricing' },
+      { k: 'SITE', code: '↗', label: 'View public site' }
+    ].map(n => ({ ...n, current: S.view === n.k ? 'page' : undefined,
+      bg: S.view === n.k ? 'rgba(201,164,92,0.12)' : 'transparent',
+      edge: S.view === n.k ? '#C9A45C' : 'transparent',
+      color: S.view === n.k ? '#DCBA74' : '#C7C1B2', weight: S.view === n.k ? 600 : 400,
+      go: () => { if (n.k === 'SITE') window.location.href = 'Home.dc.html'; else this.setState({ view: n.k }); } }));
+    const roomRows = R.map(r => {
+      const live = S.roomLive[r.code];
+      return { ...r, live, selected: S.matrixRoom === r.code,
+        weight: S.matrixRoom === r.code ? 700 : 500,
+        nameColor: S.matrixRoom === r.code ? '#7A5C24' : '#1C1A15',
+        status: live ? 'LIVE' : 'PAUSED', statusColor: live ? '#2F7A46' : '#C77B21',
+        swBg: live ? '#2F7A46' : '#D8D2C2', swBorder: live ? '#2F7A46' : '#C7BFA9',
+        knobLeft: live ? '22px' : '2px',
+        switchAria: (live ? 'Pause ' : 'Activate ') + r.name,
+        select: () => this.setState({ matrixRoom: r.code }),
+        toggle: () => {
+          this.setState(s => ({ roomLive: { ...s.roomLive, [r.code]: !s.roomLive[r.code] } }));
+          this.showToast(r.name + (live ? ' paused — hidden from booking.' : ' is live and bookable.'));
+        } };
+    });
+    const matrix = [2, 3, 4, 5, 6, 7].map(size => ({
+      size, price: S.prices[size], total: S.prices[size] * size,
+      aria: 'Price per agent for team of ' + size,
+      set: e => this.setState(s => ({ prices: { ...s.prices, [size]: Number(e.target.value) || 0 }, matrixDirty: true }))
+    }));
+    const d = S.drawer, per = d ? (S.prices[S.drawerPlayers] || 30) : 0;
+    const matrixRoomObj = R.find(r => r.code === S.matrixRoom);
+    return {
+      navItems, hours, calRows,
+      isCal: S.view === 'CAL', isRooms: S.view === 'ROOMS',
+      calDate: dates[S.dayOff],
+      prevDay: () => this.setState(s => ({ dayOff: Math.max(0, s.dayOff - 1) })),
+      nextDay: () => this.setState(s => ({ dayOff: Math.min(3, s.dayOff + 1) })),
+      statBookings: nBook, statAgents: nAgents, statRevenue: revenue.toLocaleString('en-US'), statOcc: Math.round(used / cells * 100),
+      drawerOpen: !!d,
+      closeDrawer: () => this.setState({ drawer: null }),
+      dRef: d ? d.ref : '', dStatus: d ? d.status : '', dRoom: d ? d.room.toUpperCase() : '',
+      dWhen: d ? dates[S.dayOff] + ' · ' + d.time : '',
+      dLead: d ? d.lead : '', dEmail: d ? d.lead.toLowerCase().replace(/[^a-z]/g, '') + '@email.com' : '',
+      dPhone: '+49 170 555 12 08', dRate: d ? d.rate : '',
+      dPlayers: S.drawerPlayers, dPer: per, dTotal: per * S.drawerPlayers,
+      dInc: () => this.setState(s => ({ drawerPlayers: Math.min(7, s.drawerPlayers + 1) })),
+      dDec: () => this.setState(s => ({ drawerPlayers: Math.max(2, s.drawerPlayers - 1) })),
+      dIncDis: S.drawerPlayers >= 7, dDecDis: S.drawerPlayers <= 2,
+      dIncColor: S.drawerPlayers >= 7 ? '#B4AD9C' : '#1C1A15', dDecColor: S.drawerPlayers <= 2 ? '#B4AD9C' : '#1C1A15',
+      dResend: () => this.showToast('Ticket re-sent to the lead agent.'),
+      dRefunding: S.refunding, dNotRefunding: !S.refunding,
+      dAskRefund: () => this.setState({ refunding: true }),
+      dCancelRefund: () => this.setState({ refunding: false }),
+      dConfirmRefund: () => { this.setState({ drawer: null, refunding: false }); this.showToast('Booking cancelled — voucher issued and emailed.'); },
+      dNote: 'Group asked for the EN briefing. One agent has a wrist injury — steer them off the crawl-through (alt route briefed).',
+      matrixRoom: matrixRoomObj ? matrixRoomObj.name.toUpperCase() : '', matrix,
+      matrixDirty: S.matrixDirty,
+      saveMatrix: () => { this.setState({ matrixDirty: false }); this.showToast('Price matrix saved — applies to new bookings.'); },
+      roomRows,
+      toastVisible: !!S.toast, toastMsg: S.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

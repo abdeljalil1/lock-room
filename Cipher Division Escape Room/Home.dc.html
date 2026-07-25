@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F5F2EA; color: #1C1A15; font-family: 'Instrument Sans', sans-serif; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+@keyframes cdPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes cdFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+<script src="i18n.js"></script>
+</helmet>
+<dc-import name="SiteHeader" active="home" hint-size="100%,72px" style="position:sticky;top:0;z-index:200"></dc-import>
+
+<section aria-label="Hero" style="position:relative;min-height:min(88vh,780px);display:flex;align-items:center;overflow:hidden">
+  <div style="position:absolute;inset:0">
+    <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="home-hero" src="img/home-hero.jpg" fit="cover" shape="rect" placeholder="Drop cinematic hero image (dark corridor / vault door)" hint-size="100%,100%"></x-import>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(245,242,234,0.95) 0%,rgba(245,242,234,0.8) 45%,rgba(245,242,234,0.35) 100%);pointer-events:none"></div>
+  <div style="position:relative;max-width:1440px;width:100%;margin:0 auto;padding:96px clamp(16px,3vw,40px);pointer-events:none">
+    <div style="max-width:720px;display:flex;flex-direction:column;gap:22px;animation:cdFadeUp 0.7s ease both">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:3px;color:#7A5C24;display:flex;align-items:center;gap:10px"><span style="width:8px;height:8px;border-radius:50%;background:#7A5C24;animation:cdPulse 2s infinite"></span>RECRUITMENT ACTIVE · CLEARANCE NOT REQUIRED</span>
+      <h1 data-cd-noi18n aria-label="Your mission begins here" style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(44px,7vw,92px);line-height:0.98;letter-spacing:2px;color:#1C1A15;min-height:1.9em">{{ heroHeadline }}</h1>
+      <p style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:#3A362C;max-width:520px;text-wrap:pretty">Sixty minutes. One locked room. A story that treats you like the operative you always suspected you were. Seven live missions across two Düsseldorf field offices.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;pointer-events:auto">
+        <a href="Booking.dc.html" style="background:linear-gradient(160deg,#DCBA74,#C9A45C 55%,#A07E3B);color:#141008;font-weight:600;font-size:16px;padding:16px 30px;border-radius:4px;letter-spacing:0.3px;box-shadow:0 4px 24px rgba(143,111,51,0.3)" style-hover="box-shadow:0 6px 32px rgba(143,111,51,0.5);color:#141008" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Book a mission</a>
+        <button onClick="{{ openTrailer }}" style="background:transparent;border:1px solid rgba(28,26,21,0.4);color:#1C1A15;font-family:'Instrument Sans',sans-serif;font-weight:500;font-size:16px;padding:16px 28px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:10px" style-hover="border-color:#7A5C24;color:#7A5C24" style-focus="outline:2px solid #7A5C24;outline-offset:2px"><span aria-hidden="true" style="font-size:12px">▶</span>Watch the trailer</button>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:clamp(16px,3vw,40px);bottom:32px;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);border:1px solid rgba(143,111,51,0.25);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-width:280px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#6B675C">CHOOSE YOUR FIELD OFFICE</span>
+    <div style="display:flex;gap:8px">
+      <a href="Location-Altstadt.dc.html" style="flex:1;border:1px solid rgba(143,111,51,0.35);border-radius:4px;padding:10px 12px;text-align:center;color:#1C1A15;font-size:13.5px;font-weight:500;min-height:44px;display:grid;place-items:center" style-hover="border-color:#7A5C24;color:#7A5C24;background:rgba(143,111,51,0.08)">Altstadt</a>
+      <a href="Location-Hafen.dc.html" style="flex:1;border:1px solid rgba(143,111,51,0.35);border-radius:4px;padding:10px 12px;text-align:center;color:#1C1A15;font-size:13.5px;font-weight:500;min-height:44px;display:grid;place-items:center" style-hover="border-color:#7A5C24;color:#7A5C24;background:rgba(143,111,51,0.08)">Medienhafen</a>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ trailerOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Mission trailer" style="position:fixed;inset:0;z-index:300;background:rgba(7,8,9,0.9);display:grid;place-items:center;padding:20px" onClick="{{ closeTrailer }}">
+    <div style="width:min(960px,100%);background:#F5F2EA;border:1px solid rgba(143,111,51,0.3);border-radius:8px;overflow:hidden" onClick="{{ stopProp }}">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(143,111,51,0.18)">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">FIELD FOOTAGE · CD/TRAILER/2026</span>
+        <button onClick="{{ closeTrailer }}" aria-label="Close trailer" style="width:44px;height:44px;background:none;border:1px solid rgba(143,111,51,0.3);border-radius:4px;color:#1C1A15;cursor:pointer;font-size:15px" style-hover="border-color:#7A5C24">✕</button>
+      </div>
+      <div style="aspect-ratio:16/9;position:relative"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="home-trailer-frame" src="img/home-trailer.jpg" shape="rect" radius="0" placeholder="Trailer video slot — drop poster or embed player here" hint-size="100%,100%"></x-import></div>
+    </div>
+  </div>
+</sc-if>
+
+<section aria-label="Ratings and awards" style="border-top:1px solid rgba(143,111,51,0.14);border-bottom:1px solid rgba(143,111,51,0.14);background:#EDE9DD">
+  <div style="max-width:1440px;margin:0 auto;padding:28px clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,64px);justify-content:center;align-items:center">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="width:56px;height:56px;border-radius:50%;border:1.5px solid #7A5C24;box-shadow:inset 0 0 0 3px #EDE9DD,inset 0 0 0 4px rgba(143,111,51,0.4);display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;color:#7A5C24">4.9</span>
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="color:#7A5C24;letter-spacing:2px;font-size:13px" aria-label="4.9 out of 5 stars">★★★★★</span><span style="font-size:12.5px;color:#6B675C">Google · 2,347 reviews</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="width:56px;height:56px;border-radius:50%;border:1.5px solid #7A5C24;box-shadow:inset 0 0 0 3px #EDE9DD,inset 0 0 0 4px rgba(143,111,51,0.4);display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:18px;color:#7A5C24">5.0</span>
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13.5px;color:#1C1A15;font-weight:600">Tripadvisor</span><span style="font-size:12.5px;color:#6B675C">Travelers' Choice 2025</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="width:56px;height:56px;border-radius:50%;border:1.5px solid #7A5C24;box-shadow:inset 0 0 0 3px #EDE9DD,inset 0 0 0 4px rgba(143,111,51,0.4);display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:15px;color:#7A5C24">TERA</span>
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13.5px;color:#1C1A15;font-weight:600">TERA Award</span><span style="font-size:12.5px;color:#6B675C">Best Immersion, Germany 2025</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <span style="width:56px;height:56px;border-radius:50%;border:1.5px solid #7A5C24;box-shadow:inset 0 0 0 3px #EDE9DD,inset 0 0 0 4px rgba(143,111,51,0.4);display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:16px;color:#7A5C24">40K</span>
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13.5px;color:#1C1A15;font-weight:600">40,000+ agents</span><span style="font-size:12.5px;color:#6B675C">recruited since 2019</span></span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="The Agency" style="max-width:1440px;margin:0 auto;padding:clamp(64px,8vw,110px) clamp(16px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(32px,5vw,80px);align-items:center">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">FILE 00 · THE AGENCY</span>
+    <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:1.5px">AN AGENCY THAT DOESN'T EXIST, RECRUITING PEOPLE WHO WERE NEVER HERE</h2>
+    <p style="margin:0;font-size:16px;line-height:1.7;color:#3A362C;text-wrap:pretty">Cipher Division operates from two unmarked addresses in Düsseldorf. Behind each door: a fully built world — sets designed by film scenographers, puzzles engineered by a former intelligence analyst, and a game master watching your every move. You get sixty to ninety minutes. The clock does not negotiate.</p>
+    <a href="Home.dc.html#missions" style="font-weight:600;font-size:15px">Browse the case files ↓</a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(143,111,51,0.2);border:1px solid rgba(143,111,51,0.2)">
+    <div style="background:#EDE9DD;padding:clamp(20px,2.5vw,36px) 16px;display:flex;flex-direction:column;gap:8px;text-align:center">
+      <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(34px,3.6vw,52px);color:#7A5C24">{{ cMissions }}</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.5px;color:#6B675C">MISSIONS RUN</span>
+    </div>
+    <div style="background:#EDE9DD;padding:clamp(20px,2.5vw,36px) 16px;display:flex;flex-direction:column;gap:8px;text-align:center">
+      <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(34px,3.6vw,52px);color:#7A5C24">{{ cAgents }}</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.5px;color:#6B675C">AGENTS RECRUITED</span>
+    </div>
+    <div style="background:#EDE9DD;padding:clamp(20px,2.5vw,36px) 16px;display:flex;flex-direction:column;gap:8px;text-align:center">
+      <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(34px,3.6vw,52px);color:#7A5C24">{{ cRate }}%</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.5px;color:#6B675C">ESCAPE RATE</span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="How it works" style="background:#EDE9DD;border-top:1px solid rgba(143,111,51,0.14)">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">STANDARD OPERATING PROCEDURE</span>
+      <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);letter-spacing:1.5px">THREE STEPS TO DEPLOYMENT</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="{{ st.icon }}" stroke="#7A5C24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#5C574B">STEP {{ st.n }}</span>
+          </div>
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:26px;letter-spacing:1.5px">{{ st.title }}</h3>
+          <p style="margin:0;font-size:14.5px;line-height:1.65;color:#3A362C">{{ st.body }}</p>
+          <button onClick="{{ st.toggle }}" aria-expanded="{{ st.open }}" style="margin-top:auto;align-self:flex-start;background:none;border:none;cursor:pointer;color:#7A5C24;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:13.5px;padding:10px 0;min-height:44px" style-hover="color:#7A5C24" style-focus="outline:2px solid #7A5C24;outline-offset:2px">{{ st.moreLabel }}</button>
+          <sc-if value="{{ st.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:13.5px;line-height:1.65;color:#6B675C;border-top:1px solid rgba(143,111,51,0.15);padding-top:14px;animation:cdFadeUp 0.25s ease">{{ st.more }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="missions" aria-label="Escape rooms" style="max-width:1440px;margin:0 auto;padding:clamp(64px,8vw,110px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:36px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">ACTIVE CASE FILES</span>
+      <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);letter-spacing:1.5px">CHOOSE YOUR MISSION</h2>
+    </div>
+    <div role="tablist" aria-label="Filter by field office" style="display:flex;gap:8px">
+      <sc-for list="{{ officeTabs }}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="min-height:44px;padding:10px 18px;border-radius:4px;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-weight:500;font-size:14px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.color }}" style-focus="outline:2px solid #7A5C24;outline-offset:2px">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px">
+    <sc-for list="{{ rooms }}" as="r" hint-placeholder-count="4">
+      <article style="background:#FFFFFF;border:1px solid rgba(143,111,51,0.18);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform 0.25s ease,border-color 0.25s ease" style-hover="transform:translateY(-4px);border-color:rgba(143,111,51,0.45)">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px dashed rgba(143,111,51,0.25)">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px;color:#6B675C">CASE FILE {{ r.code }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;padding:4px 9px;border-radius:2px;border:1px solid {{ r.tagBorder }};color:{{ r.tagColor }}">{{ r.tag }}</span>
+        </div>
+        <div style="position:relative;height:190px;filter:{{ r.imgFilter }}">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ r.slotId }}" src="{{ r.imgSrc }}" shape="rect" radius="0" placeholder="{{ r.imgHint }}" hint-size="100%,190px"></x-import>
+          <sc-if value="{{ r.comingSoon }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none"><span style="border:2px solid #B33A3A;color:#B33A3A;font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:3px;padding:8px 18px;transform:rotate(-8deg);background:rgba(245,242,234,0.75)">CLASSIFIED</span></div>
+          </sc-if>
+        </div>
+        <div style="padding:20px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1">
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:27px;letter-spacing:1.5px;color:#1C1A15">{{ r.name }}</h3>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:transparent;background:#3A362C;border-radius:2px;transition:all 0.35s ease;cursor:default" style-hover="color:#3A362C;background:transparent" title="Hover to declassify">{{ r.hook }}</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:auto">
+            <span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">AGENTS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#1C1A15">{{ r.players }}</span></span>
+            <span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">DURATION</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#1C1A15">{{ r.duration }} MIN</span></span>
+            <span style="display:flex;flex-direction:column;gap:3px;margin-left:auto;align-items:center">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#5C574B">FEAR LEVEL</span>
+              <svg width="52" height="30" viewBox="0 0 52 30" aria-label="{{ r.fearLabel }}" role="img">
+                <path d="M4 28 A 22 22 0 0 1 48 28" fill="none" stroke="#D8D2C2" stroke-width="3"></path>
+                <path d="M4 28 A 22 22 0 0 1 48 28" fill="none" stroke="{{ r.dialColor }}" stroke-width="3" stroke-dasharray="{{ r.dialDash }}" stroke-linecap="round"></path>
+                <line x1="26" y1="28" x2="26" y2="10" stroke="#1C1A15" stroke-width="2" stroke-linecap="round" transform="rotate({{ r.dialDeg }} 26 28)"></line>
+                <circle cx="26" cy="28" r="2.5" fill="#7A5C24"></circle>
+              </svg>
+            </span>
+          </div>
+          <div style="display:flex;gap:10px;padding-top:6px">
+            <sc-if value="{{ r.active }}" hint-placeholder-val="{{ true }}">
+              <a href="Mission.dc.html" style="flex:1;text-align:center;border:1px solid rgba(143,111,51,0.4);color:#7A5C24;font-weight:600;font-size:14px;padding:12px 10px;border-radius:4px;min-height:44px;box-sizing:border-box" style-hover="background:rgba(143,111,51,0.1)">View mission</a>
+              <a href="Booking.dc.html" style="flex:1;text-align:center;background:#C9A45C;color:#141008;font-weight:600;font-size:14px;padding:12px 10px;border-radius:4px;min-height:44px;box-sizing:border-box" style-hover="background:#DCBA74;color:#141008">Book this mission</a>
+            </sc-if>
+            <sc-if value="{{ r.comingSoon }}" hint-placeholder-val="{{ false }}">
+              <span style="flex:1;text-align:center;border:1px dashed rgba(143,111,51,0.3);color:#6B675C;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:1px;padding:13px 10px;border-radius:4px">DECLASSIFIED {{ r.eta }}</span>
+            </sc-if>
+          </div>
+        </div>
+        <span style="position:absolute;top:52px;right:-1px;background:#F5F2EA;border:1px solid rgba(143,111,51,0.25);border-right:none;border-radius:3px 0 0 3px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:#6B675C;padding:5px 10px">{{ r.office }}</span>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section aria-label="Testimonials" style="background:#EDE9DD;border-top:1px solid rgba(143,111,51,0.14)">
+  <div style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:44px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24;text-align:center">DEBRIEF TRANSCRIPTS</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(24px,3vw,48px)">
+      <figure style="margin:0;display:flex;flex-direction:column;gap:16px;border-left:2px solid #7A5C24;padding-left:22px">
+        <blockquote style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:500;font-size:clamp(20px,1.8vw,25px);line-height:1.25;letter-spacing:0.5px;color:#1C1A15">"WE'VE DONE THIRTY ROOMS ACROSS EUROPE. NOTHING TOUCHES THE SET DESIGN IN ASYLUM PROTOCOL."</blockquote>
+        <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675C;letter-spacing:1px">AGENT M. · COLOGNE · ★★★★★</figcaption>
+      </figure>
+      <figure style="margin:0;display:flex;flex-direction:column;gap:16px;border-left:2px solid #7A5C24;padding-left:22px">
+        <blockquote style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:500;font-size:clamp(20px,1.8vw,25px);line-height:1.25;letter-spacing:0.5px;color:#1C1A15">"OUR TEAM OF SIX STILL TALKS ABOUT THE VAULT DOOR MOMENT. BEST OFFSITE WE'VE EVER RUN."</blockquote>
+        <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675C;letter-spacing:1px">AGENT K. · CORPORATE OP · ★★★★★</figcaption>
+      </figure>
+      <figure style="margin:0;display:flex;flex-direction:column;gap:16px;border-left:2px solid #7A5C24;padding-left:22px">
+        <blockquote style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:500;font-size:clamp(20px,1.8vw,25px);line-height:1.25;letter-spacing:0.5px;color:#1C1A15">"ESCAPED SIGNAL LOST WITH 40 SECONDS LEFT. MY HANDS WERE SHAKING. BOOKING THE NEXT ONE."</blockquote>
+        <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675C;letter-spacing:1px">AGENT S. · DÜSSELDORF · ★★★★★</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Frequently asked questions" style="max-width:900px;margin:0 auto;padding:clamp(64px,8vw,110px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">INTELLIGENCE BRIEFING</span>
+    <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);letter-spacing:1.5px">QUESTIONS, ANSWERED</h2>
+  </div>
+  <sc-for list="{{ faqGroups }}" as="g" hint-placeholder-count="4">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#6B675C;padding:6px 0">{{ g.label }}</span>
+      <sc-for list="{{ g.items }}" as="q" hint-placeholder-count="2">
+        <div style="border:1px solid {{ q.border }};border-radius:5px;background:{{ q.bg }};transition:border-color 0.2s ease">
+          <button onClick="{{ q.toggle }}" aria-expanded="{{ q.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:18px 20px;min-height:52px;color:#1C1A15;font-family:'Instrument Sans',sans-serif;font-size:15.5px;font-weight:500" style-hover="color:#7A5C24" style-focus="outline:2px solid #7A5C24;outline-offset:-2px">
+            <span>{{ q.q }}</span><span aria-hidden="true" style="color:#7A5C24;font-size:18px;flex-shrink:0">{{ q.glyph }}</span>
+          </button>
+          <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:0 20px 18px;font-size:14.5px;line-height:1.7;color:#3A362C;animation:cdFadeUp 0.2s ease">{{ q.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-for>
+</section>
+
+<section aria-label="Book now" style="border-top:1px solid rgba(143,111,51,0.18);background:linear-gradient(180deg,#EDE9DD,#E6DCC4)">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(56px,7vw,90px) clamp(16px,3vw,40px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+    <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(36px,5vw,64px);letter-spacing:2px">THE CLOCK IS ALREADY RUNNING</h2>
+    <p style="margin:0;font-size:16px;color:#3A362C;max-width:480px">Missions from €28 per agent. Weekend slots clear fast — Friday and Saturday evenings sell out roughly a week ahead.</p>
+    <a href="Booking.dc.html" style="background:linear-gradient(160deg,#DCBA74,#C9A45C 55%,#A07E3B);color:#141008;font-weight:600;font-size:17px;padding:18px 40px;border-radius:4px;box-shadow:0 4px 24px rgba(143,111,51,0.3)" style-hover="box-shadow:0 6px 32px rgba(143,111,51,0.5);color:#141008" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Book a mission</a>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+
+<sc-if value="{{ cookieVisible }}" hint-placeholder-val="{{ false }}">
+  <div role="region" aria-label="Cookie consent" style="position:fixed;bottom:16px;left:16px;right:16px;z-index:250;max-width:520px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(143,111,51,0.3);border-radius:6px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,0.16)">
+    <p style="margin:0;flex:1;min-width:220px;font-size:13px;line-height:1.55;color:#3A362C">We use cookies for booking analytics only — no ad tracking. <a href="#">Details</a></p>
+    <div style="display:flex;gap:8px">
+      <button onClick="{{ dismissCookies }}" style="min-height:44px;padding:10px 16px;border-radius:4px;cursor:pointer;border:1px solid rgba(143,111,51,0.35);background:none;color:#1C1A15;font-family:'Instrument Sans',sans-serif;font-weight:500;font-size:13.5px" style-hover="border-color:#7A5C24" style-focus="outline:2px solid #7A5C24;outline-offset:2px">Decline</button>
+      <button onClick="{{ dismissCookies }}" style="min-height:44px;padding:10px 16px;border-radius:4px;cursor:pointer;border:1px solid #7A5C24;background:#C9A45C;color:#141008;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:13.5px" style-hover="background:#DCBA74" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Accept</button>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;instantHeadline&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Motion&quot;}, &quot;hideCookieBanner&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  state = { hero: '', office: 'ALL', openStep: null, openFaq: null, trailerOpen: false, cookieVisible: true, counters: { m: 0, a: 0, r: 0 } };
+  componentDidMount() {
+    this.onLang = () => this.runHero();
+    window.addEventListener('cd-lang', this.onLang);
+    this.runHero();
+    const t0 = Date.now(), dur = 1600;
+    this.cTimer = setInterval(() => {
+      const p = Math.min(1, (Date.now() - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      this.setState({ counters: { m: Math.round(12400 * e), a: Math.round(40213 * e), r: Math.round(61 * e) } });
+      if (p >= 1) clearInterval(this.cTimer);
+    }, 50);
+  }
+  runHero() {
+    clearInterval(this.heroTimer);
+    const lang = window.CD_getLang ? window.CD_getLang() : 'EN';
+    const target = lang === 'DE' ? 'IHRE MISSION\nBEGINNT HIER' : lang === 'FR' ? 'VOTRE MISSION\nCOMMENCE ICI' : 'YOUR MISSION\nBEGINS HERE';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || this.props.instantHeadline) { this.setState({ hero: target, counters: { m: 12400, a: 40213, r: 61 } }); return; }
+    const chars = '█▓▒░XKQZ#/\\|10';
+    let tick = 0;
+    this.heroTimer = setInterval(() => {
+      tick++;
+      const reveal = Math.floor(tick * 0.9);
+      let out = '';
+      for (let i = 0; i < target.length; i++) {
+        if (target[i] === '\n' || target[i] === ' ') { out += target[i]; }
+        else if (i < reveal) { out += target[i]; }
+        else { out += chars[Math.floor(Math.random() * chars.length)]; }
+      }
+      this.setState({ hero: out });
+      if (reveal >= target.length) clearInterval(this.heroTimer);
+    }, 45);
+  }
+  componentWillUnmount() {
+    clearInterval(this.heroTimer); clearInterval(this.cTimer);
+    if (this.onLang) window.removeEventListener('cd-lang', this.onLang);
+  }
+  renderVals() {
+    const S = this.state;
+    const roomsData = [
+      { code: 'CD-01', name: 'OPERATION BLACKOUT', tag: 'ADVENTURE', fear: 2, players: '2–6', duration: 60, office: 'ALTSTADT', hook: 'Cut the power. Crack the vault. Vanish before the grid comes back online.', slotId: 'room-cd01', imgHint: 'Vault / heist scene' },
+      { code: 'CD-02', name: 'THE MIDNIGHT COURIER', tag: 'ADVENTURE', fear: 1, players: '2–7', duration: 60, office: 'ALTSTADT', hook: 'A dead drop went wrong. The package is still somewhere in Room 402.', slotId: 'room-cd02', imgHint: 'Cold-war hotel room' },
+      { code: 'CD-03', name: 'VAULT SIEBEN', tag: 'ADVENTURE', fear: 2, players: '2–5', duration: 75, office: 'MEDIENHAFEN', hook: 'Seven doors under the Rhine. One combination nobody wrote down.', slotId: 'room-cd03', imgHint: 'Bank vault corridor' },
+      { code: 'CD-04', name: 'SIGNAL LOST', tag: 'ADVENTURE', fear: 3, players: '3–7', duration: 90, office: 'MEDIENHAFEN', hook: 'A listening station stopped answering. You are the ones they send in.', slotId: 'room-cd04', imgHint: 'Radio station / antenna field' },
+      { code: 'CD-05', name: 'ASYLUM PROTOCOL', tag: 'HORROR', fear: 5, players: '2–6', duration: 60, office: 'ALTSTADT', hook: 'Patient 23 never existed. So who keeps signing the logbook?', slotId: 'room-cd05', imgHint: 'Abandoned asylum ward' },
+      { code: 'CD-06', name: 'THE ARCHIVIST', tag: 'HORROR', fear: 4, players: '2–4', duration: 75, office: 'ALTSTADT', hook: 'He kept a file on everyone in this city. Yours is already open.', slotId: 'room-cd06', imgHint: 'Dark archive shelves' },
+      { code: 'CD-07', name: 'DEAD FREQUENCY', tag: 'HORROR', fear: 4, players: '2–6', duration: 60, office: 'MEDIENHAFEN', hook: 'The broadcast ended in 1987. Last night it started again.', slotId: 'room-cd07', imgHint: 'Vintage broadcast studio' },
+      { code: 'CD-08', name: 'PROJECT LAZARUS', tag: 'COMING SOON', fear: 5, players: '?–?', duration: 0, office: 'MEDIENHAFEN', hook: '████████ ██ ███ █████████ ████. ████████ 2026.', slotId: 'room-cd08', imgHint: 'Redacted — keep empty', comingSoon: true, eta: 'OCT 2026' }
+    ];
+    const fmt = n => n.toLocaleString('en-US');
+    const rooms = roomsData
+      .filter(r => S.office === 'ALL' || r.office === S.office)
+      .map(r => {
+        const horror = r.tag === 'HORROR', soon = !!r.comingSoon;
+        return { ...r,
+          active: !soon, comingSoon: soon, eta: r.eta || '', imgSrc: 'img/room-' + r.code.toLowerCase().replace('-','') + '.jpg',
+          tagBorder: soon ? '#B33A3A' : horror ? 'rgba(179,58,58,0.7)' : 'rgba(143,111,51,0.5)',
+          tagColor: soon ? '#B33A3A' : horror ? '#A34438' : '#7A5C24',
+          imgFilter: soon ? 'blur(6px) brightness(0.5) saturate(0.4)' : 'saturate(0.85)',
+          dialColor: r.fear >= 4 ? '#B33A3A' : '#7A5C24',
+          dialDeg: -90 + (r.fear - 1) * 45,
+          dialDash: (r.fear / 5) * 69 + ' 69',
+          fearLabel: 'Fear level ' + r.fear + ' of 5'
+        };
+      });
+    const officeTabs = ['ALL', 'ALTSTADT', 'MEDIENHAFEN'].map(k => ({
+      label: k === 'ALL' ? 'All offices' : k === 'ALTSTADT' ? 'Altstadt HQ' : 'Medienhafen',
+      selected: S.office === k, pick: () => this.setState({ office: k }),
+      bg: S.office === k ? '#1C1A15' : 'transparent',
+      color: S.office === k ? '#F5F2EA' : '#1C1A15',
+      border: S.office === k ? '#1C1A15' : 'rgba(143,111,51,0.45)'
+    }));
+    const stepDefs = [
+      { n: '01', title: 'ASSEMBLE YOUR TEAM', body: '2 to 7 agents per mission. Friends, family, colleagues — anyone over the minimum age listed on the case file.', more: 'Larger group? Up to four missions can run in parallel across both offices — 28 agents at once, same start time. See Events & Groups for anything bigger.', icon: 'M14 20 a5 5 0 1 0 0.01 0 M30 20 a5 5 0 1 0 0.01 0 M6 36 c0-6 5-9 8-9 s8 3 8 9 M22 36 c0-6 5-9 8-9 s8 3 8 9' },
+      { n: '02', title: 'PICK DATE & MISSION', body: 'Live availability, instant confirmation. Pay online or reserve with a card — you only pay the full amount 72 hours before deployment.', more: 'Pricing scales with team size: from €28/agent in teams of 6–7 up to €42/agent as a duo. The exact matrix is shown before you pay — no fees added at checkout.', icon: 'M8 10 h28 v26 h-28 z M8 18 h28 M15 10 v-4 M29 10 v-4 M14 25 h4 M22 25 h4 M30 25 h4 M14 31 h4 M22 31 h4' },
+      { n: '03', title: 'REPORT & PLAY', body: 'Arrive 15 minutes early for your briefing. Then the door locks, the timer starts, and the story stops being fiction.', more: 'A game master follows your mission on camera and feeds you intel only if you ask. No phones, no prior knowledge needed — everything you need is in the room.', icon: 'M22 6 v8 M22 6 l6 3 -6 3 M10 38 v-12 a12 12 0 0 1 24 0 v12 M10 32 h24 M17 38 v-6 M27 38 v-6' }
+    ];
+    const steps = stepDefs.map(st => ({ ...st,
+      open: S.openStep === st.n, moreLabel: S.openStep === st.n ? '− Less' : (st.n === '02' ? '+ Pricing explained' : '+ More info'),
+      toggle: () => this.setState(s => ({ openStep: s.openStep === st.n ? null : st.n }))
+    }));
+    const faqDefs = [
+      { label: 'BOOKING', items: [
+        { q: 'How far ahead should I book?', a: 'Weekday slots are usually open 1–2 days out. Friday and Saturday evenings sell out about a week ahead. Book online anytime — the calendar shows live availability.' },
+        { q: 'Can I reschedule or cancel?', a: 'Standard bookings can be rescheduled up to 72 hours before your slot, free of charge. Flex Rate bookings (+€3/agent) can be moved as often as you like up to 72h before. Inside 72 hours, contact us — we convert unavoidable cancellations into a voucher.' },
+        { q: 'Do I need to pay online?', a: 'You can pay the full amount online, or reserve with a card and pay at the field office. Groups of 6+ pay online to hold the slot.' }
+      ]},
+      { label: 'SAFETY', items: [
+        { q: 'Are the rooms actually locked?', a: 'No. Every room has an emergency exit that opens from the inside at all times, and a game master watches your mission from the first second to the last.' },
+        { q: 'How scary are the horror missions?', a: 'Check the fear dial on each case file. Level 4–5 missions use live actors, darkness and sudden sound. Nobody touches you without the consent option you choose at briefing, and you can pause any mission with a single word.' },
+        { q: 'Is there a minimum age?', a: 'Adventure missions: 10+ (under 16 with an adult in the room). Horror missions: 16+, no exceptions — ID may be checked.' }
+      ]},
+      { label: 'PRICING', items: [
+        { q: 'What does a mission cost?', a: 'From €28 per agent in teams of 6–7, up to €42 per agent as a duo. The full matrix is displayed in step 3 of booking, before any payment.' },
+        { q: 'Do you offer student or group discounts?', a: 'Students play Sunday–Thursday for a flat €25/agent with valid ID. Corporate and groups of 12+ get custom rates — see Events & Groups.' }
+      ]},
+      { label: 'ACCESSIBILITY', items: [
+        { q: 'Are the missions wheelchair accessible?', a: 'Operation Blackout, The Midnight Courier and Vault Sieben are fully step-free. Each case file lists detailed accessibility notes; call us and we will walk you through any mission in advance.' },
+        { q: 'Which languages can we play in?', a: 'Every mission runs in English, German and French. Choose your briefing language during booking — in-room text is bilingual EN/DE with FR audio support.' }
+      ]}
+    ];
+    const faqGroups = faqDefs.map((g, gi) => ({ label: g.label, items: g.items.map((q, qi) => {
+      const id = gi + '-' + qi, open = S.openFaq === id;
+      return { ...q, open, glyph: open ? '−' : '+',
+        border: open ? 'rgba(143,111,51,0.45)' : 'rgba(143,111,51,0.15)',
+        bg: open ? '#FFFFFF' : 'transparent',
+        toggle: () => this.setState(s => ({ openFaq: s.openFaq === id ? null : id })) };
+    })}));
+    return {
+      heroHeadline: S.hero || '\u00A0',
+      cMissions: fmt(S.counters.m), cAgents: fmt(S.counters.a), cRate: S.counters.r,
+      rooms, officeTabs, steps, faqGroups,
+      trailerOpen: S.trailerOpen,
+      openTrailer: () => this.setState({ trailerOpen: true }),
+      closeTrailer: () => this.setState({ trailerOpen: false }),
+      stopProp: e => e.stopPropagation(),
+      cookieVisible: S.cookieVisible && !(this.props.hideCookieBanner ?? false),
+      dismissCookies: () => this.setState({ cookieVisible: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

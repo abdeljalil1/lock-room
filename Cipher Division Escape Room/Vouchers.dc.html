@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #F5F2EA; color: #1C1A15; font-family: 'Instrument Sans', sans-serif; }
+a { color: #7A5C24; text-decoration: none; }
+a:hover { color: #5E4517; }
+@keyframes cdFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+<script src="i18n.js"></script>
+</helmet>
+<dc-import name="SiteHeader" active="booking" hint-size="100%,72px" style="position:sticky;top:0;z-index:200"></dc-import>
+
+<section style="max-width:1440px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(16px,3vw,40px) clamp(32px,4vw,56px);display:flex;flex-direction:column;gap:16px;text-align:center;align-items:center">
+  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#7A5C24">GIFT VOUCHERS</span>
+  <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(38px,5vw,68px);letter-spacing:2px;max-width:800px">RECRUIT SOMEONE YOU LOVE</h1>
+  <p style="margin:0;font-size:16px;line-height:1.65;color:#3A362C;max-width:540px;text-wrap:pretty">A sealed mission dossier, delivered by email in minutes or as a printable file. Valid 3 years, redeemable on any mission at either field office.</p>
+</section>
+
+<section aria-label="Voucher tiers" style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+  <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+    <button onClick="{{ t.pick }}" aria-pressed="{{ t.selected }}" style="text-align:left;background:#FFFFFF;border:1.5px solid {{ t.border }};border-radius:8px;padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;font-family:'Instrument Sans',sans-serif;transition:transform 0.2s ease" style-hover="transform:translateY(-3px)" style-focus="outline:2px solid #7A5C24;outline-offset:3px">
+      <div style="background:linear-gradient(150deg,#1D1A12,#FFFFFF);border-bottom:2px dashed rgba(143,111,51,0.3);padding:24px;display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#6B675C">{{ t.code }}</span>
+          <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:26px;letter-spacing:1.5px;color:#1C1A15">{{ t.name }}</span>
+        </div>
+        <span style="width:52px;height:52px;border-radius:50%;border:1.5px solid #7A5C24;display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:15px;color:#7A5C24;flex-shrink:0">{{ t.badge }}</span>
+      </div>
+      <div style="padding:20px 24px;display:flex;flex-direction:column;gap:10px;flex:1">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#7A5C24">{{ t.price }}</span>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#6B675C">{{ t.desc }}</p>
+      </div>
+    </button>
+  </sc-for>
+</section>
+
+<section aria-label="Personalize your voucher" style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,3vw,40px) clamp(64px,8vw,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:32px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:clamp(26px,3vw,36px);letter-spacing:1.5px">PERSONALIZE THE DOSSIER</h2>
+    <sc-if value="{{ isAmount }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:14px;font-weight:600">Amount</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ amounts }}" as="a" hint-placeholder-count="4">
+            <button onClick="{{ a.pick }}" aria-pressed="{{ a.selected }}" style="min-height:44px;padding:11px 20px;border-radius:4px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:15px;border:1.5px solid {{ a.border }};background:{{ a.bg }};color:{{ a.color }}" style-focus="outline:2px solid #7A5C24;outline-offset:2px">€{{ a.v }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Recipient's name
+      <input type="text" value="{{ rName }}" onChange="{{ setRName }}" placeholder="Agent-to-be" style="background:#FFFFFF;border:1.5px solid rgba(143,111,51,0.3);border-radius:4px;padding:13px 14px;font-size:15px;color:#1C1A15;font-family:'Instrument Sans',sans-serif" style-focus="outline:2px solid #7A5C24;outline-offset:-1px">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Your message <span style="font-weight:400;color:#6B675C">({{ msgLeft }} characters left)</span>
+      <textarea rows="3" value="{{ rMsg }}" onChange="{{ setRMsg }}" placeholder="Your first mission, should you choose to accept it…" style="background:#FFFFFF;border:1.5px solid rgba(143,111,51,0.3);border-radius:4px;padding:13px 14px;font-size:15px;color:#1C1A15;font-family:'Instrument Sans',sans-serif;resize:vertical" style-focus="outline:2px solid #7A5C24;outline-offset:-1px"></textarea>
+    </label>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:14px;font-weight:600">Delivery</span>
+      <div role="radiogroup" aria-label="Delivery method" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+        <button role="radio" aria-checked="{{ emailSelected }}" onClick="{{ pickEmail }}" style="text-align:left;background:#FFFFFF;border:1.5px solid {{ emailBorder }};border-radius:6px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-family:'Instrument Sans',sans-serif" style-focus="outline:2px solid #7A5C24;outline-offset:2px">
+          <span style="font-weight:600;font-size:14.5px;color:#1C1A15">Instant email</span>
+          <span style="font-size:12.5px;color:#6B675C">Sealed dossier in their inbox within minutes — or scheduled for a date you pick.</span>
+        </button>
+        <button role="radio" aria-checked="{{ pdfSelected }}" onClick="{{ pickPdf }}" style="text-align:left;background:#FFFFFF;border:1.5px solid {{ pdfBorder }};border-radius:6px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-family:'Instrument Sans',sans-serif" style-focus="outline:2px solid #7A5C24;outline-offset:2px">
+          <span style="font-weight:600;font-size:14.5px;color:#1C1A15">Printable PDF</span>
+          <span style="font-size:12.5px;color:#6B675C">A5 case-file design, ready to fold into an envelope. You print, you hand over.</span>
+        </button>
+      </div>
+    </div>
+    <a href="Booking.dc.html" style="align-self:flex-start;background:linear-gradient(160deg,#DCBA74,#C9A45C 55%,#A07E3B);color:#141008;font-weight:600;font-size:16px;padding:16px 30px;border-radius:4px;box-shadow:0 4px 20px rgba(143,111,51,0.3)" style-hover="box-shadow:0 6px 28px rgba(143,111,51,0.5);color:#141008" style-focus="outline:2px solid #1C1A15;outline-offset:2px">Buy this voucher — {{ buyPrice }}</a>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#6B675C">LIVE PREVIEW · {{ deliveryLabel }}</span>
+    <div aria-label="Voucher preview" style="background:#EDE8DC;color:#1C1A15;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 60px rgba(0,0,0,0.15);transform:rotate(-1deg)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;border:1.5px solid #7A5C24;border-radius:50%;display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:13px;color:#7A5C24">CD</span><span style="font-family:'Big Shoulders Display',sans-serif;font-weight:600;font-size:16px;letter-spacing:2.5px">CIPHER DIVISION</span></span>
+        <span style="border:2px solid #B33A3A;color:#B33A3A;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;padding:4px 10px;transform:rotate(6deg)">TOP SECRET</span>
+      </div>
+      <div style="border-top:1.5px dashed #B4AD9C;border-bottom:1.5px dashed #B4AD9C;padding:18px 0;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#6B675C">MISSION VOUCHER · {{ tierName }}</span>
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:34px;letter-spacing:1.5px">{{ previewName }}</span>
+        <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6;color:#3A362C">{{ previewMsg }}</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675C">
+        <span>CODE: GV-████-████</span>
+        <span style="font-size:16px;color:#7A5C24">{{ buyPrice }}</span>
+      </div>
+    </div>
+    <div style="border:1px solid rgba(143,111,51,0.2);border-radius:5px;background:#EDE9DD;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#7A5C24">HOW REDEMPTION WORKS</span>
+      <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.6;color:#3A362C">
+        <li>They pick any mission and timeslot at <a href="Booking.dc.html">the booking console</a>.</li>
+        <li>They enter the voucher code at step 4 — the value comes off the total instantly.</li>
+        <li>Leftover balance stays on the code for next time. Valid 3 years from purchase.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tier: 'DUO', amount: 75, rName: '', rMsg: '', delivery: 'EMAIL' };
+  renderVals() {
+    const S = this.state;
+    const tiers = [
+      { k: 'DUO', code: 'GV-TIER-01', name: 'DUO DOSSIER', badge: '×2', price: '€84', desc: 'One mission for two agents. Any room, any office — the classic first assignment.' },
+      { k: 'SQUAD', code: 'GV-TIER-02', name: 'SQUAD DOSSIER', badge: '×4', price: '€136', desc: 'A four-agent operation. Enough hands for the big rooms, cheaper per head.' },
+      { k: 'AMOUNT', code: 'GV-TIER-03', name: 'OPEN BUDGET', badge: '€', price: 'You choose', desc: 'A value voucher from €50 to €200. They spend it on missions, upgrades or the lounge.' }
+    ].map(t => ({ ...t, selected: S.tier === t.k,
+      border: S.tier === t.k ? '#7A5C24' : 'rgba(143,111,51,0.18)',
+      pick: () => this.setState({ tier: t.k }) }));
+    const amounts = [50, 75, 100, 150, 200].map(v => ({ v, selected: S.amount === v,
+      border: S.amount === v ? '#7A5C24' : 'rgba(143,111,51,0.3)',
+      bg: S.amount === v ? '#7A5C24' : 'transparent', color: S.amount === v ? '#141008' : '#1C1A15',
+      pick: () => this.setState({ amount: v }) }));
+    const price = S.tier === 'DUO' ? '€84' : S.tier === 'SQUAD' ? '€136' : '€' + S.amount;
+    const tierObj = tiers.find(t => t.k === S.tier);
+    return {
+      tiers, amounts, isAmount: S.tier === 'AMOUNT',
+      rName: S.rName, setRName: e => this.setState({ rName: e.target.value }),
+      rMsg: S.rMsg, setRMsg: e => this.setState({ rMsg: e.target.value.slice(0, 140) }),
+      msgLeft: 140 - S.rMsg.length,
+      emailSelected: S.delivery === 'EMAIL', pdfSelected: S.delivery === 'PDF',
+      emailBorder: S.delivery === 'EMAIL' ? '#7A5C24' : 'rgba(143,111,51,0.18)',
+      pdfBorder: S.delivery === 'PDF' ? '#7A5C24' : 'rgba(143,111,51,0.18)',
+      pickEmail: () => this.setState({ delivery: 'EMAIL' }), pickPdf: () => this.setState({ delivery: 'PDF' }),
+      deliveryLabel: S.delivery === 'EMAIL' ? 'EMAIL DELIVERY' : 'PRINTABLE PDF',
+      buyPrice: price, tierName: tierObj.name,
+      previewName: S.rName.trim() || 'AGENT [NAME]',
+      previewMsg: S.rMsg.trim() || 'Your first mission, should you choose to accept it, awaits at an unmarked door in Düsseldorf.'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/**
+ * Structural facts about each escape room. Everything here is
+ * language-independent — the name, hook and image alt text live in the
+ * dictionaries under `rooms[code]`.
+ */
+
+export const offices = ["ALTSTADT", "MEDIENHAFEN"] as const;
+export type Office = (typeof offices)[number];
+
+/** `ALL` is the default state of the field-office filter, not a real office. */
+export type OfficeFilter = Office | "ALL";
+export const officeFilters = ["ALL", ...offices] as const;
+
+export type RoomTag = "ADVENTURE" | "HORROR" | "COMING_SOON";
+
+/** 1 (tense) through 5 (live actors, darkness, sudden sound). */
+export type FearLevel = 1 | 2 | 3 | 4 | 5;
+
+export interface Room {
+  code: string;
+  tag: RoomTag;
+  fear: FearLevel;
+  players: string;
+  /** Minutes. `0` for unreleased rooms. */
+  duration: number;
+  office: Office;
+  image: string;
+  comingSoon?: boolean;
+  /** Release window, shown in place of the booking buttons. */
+  eta?: string;
+}
+
+export const rooms: Room[] = [
+  {
+    code: "CD-01",
+    tag: "ADVENTURE",
+    fear: 2,
+    players: "2–6",
+    duration: 60,
+    office: "ALTSTADT",
+    image: "/img/room-cd01.jpg",
+  },
+  {
+    code: "CD-02",
+    tag: "ADVENTURE",
+    fear: 1,
+    players: "2–7",
+    duration: 60,
+    office: "ALTSTADT",
+    image: "/img/room-cd02.jpg",
+  },
+  {
+    code: "CD-03",
+    tag: "ADVENTURE",
+    fear: 2,
+    players: "2–5",
+    duration: 75,
+    office: "MEDIENHAFEN",
+    image: "/img/room-cd03.jpg",
+  },
+  {
+    code: "CD-04",
+    tag: "ADVENTURE",
+    fear: 3,
+    players: "3–7",
+    duration: 90,
+    office: "MEDIENHAFEN",
+    image: "/img/room-cd04.jpg",
+  },
+  {
+    code: "CD-05",
+    tag: "HORROR",
+    fear: 5,
+    players: "2–6",
+    duration: 60,
+    office: "ALTSTADT",
+    image: "/img/room-cd05.jpg",
+  },
+  {
+    code: "CD-06",
+    tag: "HORROR",
+    fear: 4,
+    players: "2–4",
+    duration: 75,
+    office: "ALTSTADT",
+    image: "/img/room-cd06.jpg",
+  },
+  {
+    code: "CD-07",
+    tag: "HORROR",
+    fear: 4,
+    players: "2–6",
+    duration: 60,
+    office: "MEDIENHAFEN",
+    image: "/img/room-cd07.jpg",
+  },
+  {
+    code: "CD-08",
+    tag: "COMING_SOON",
+    fear: 5,
+    players: "?–?",
+    duration: 0,
+    office: "MEDIENHAFEN",
+    image: "/img/room-cd08.jpg",
+    comingSoon: true,
+    eta: "OCT 2026",
+  },
+];
+
+/** Rooms that can actually be booked — used for the header's mission dropdown. */
+export const bookableRooms = rooms.filter((room) => !room.comingSoon);
