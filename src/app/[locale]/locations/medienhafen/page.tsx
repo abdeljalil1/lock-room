@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { LocationPage } from "@/components/location-page";
+import { locations } from "@/lib/data/locations";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
@@ -17,7 +18,12 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const dict = await getDictionary(locale);
-  return pageMetadata({ locale, path: PATH, title: dict.nav.hafen });
+  return pageMetadata({
+    locale,
+    path: PATH,
+    title: dict.locations.hafen.name,
+    description: dict.locations.hafen.blurb,
+  });
 }
 
 export default async function MedienhafenPage({
@@ -28,6 +34,5 @@ export default async function MedienhafenPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const dict = await getDictionary(locale);
-  return <PagePlaceholder locale={locale} title={dict.nav.hafen} active="locations" />;
+  return <LocationPage locale={locale} location={locations.hafen} />;
 }

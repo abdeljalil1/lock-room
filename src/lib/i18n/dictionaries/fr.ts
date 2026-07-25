@@ -323,4 +323,297 @@ export const fr: Dictionary = {
     terms: "Conditions",
     adminAccess: "ACCÈS BUREAU DE TERRAIN",
   },
+
+  locations: {
+    shared: {
+      coordinates: "COORDONNÉES",
+      hours: "HORAIRES D'OUVERTURE",
+      routes: "ITINÉRAIRES D'INFILTRATION",
+      missionsHere: "MISSIONS DANS CE BUREAU",
+      /** "CARTE INTÉGRÉE · 51.2254° N, 6.7723° E" */
+      mapEmbed: "CARTE INTÉGRÉE · {coords}",
+      monThu: "LUN – JEU",
+      friday: "VENDREDI",
+      saturday: "SAMEDI",
+      sunday: "DIMANCHE",
+      ubahn: "U-Bahn :",
+      tram: "Tram :",
+      car: "Voiture :",
+      bike: "Vélo :",
+      /** "2–6 AGENTS · 60 MIN · PEUR 2/5" */
+      roomMeta: "{players} AGENTS · {duration} MIN · PEUR {fear}/5",
+      roomMetaSoon: "DÉCLASSIFIÉ {eta}",
+    },
+    altstadt: {
+      eyebrow: "BUREAU DE TERRAIN A · FONDÉ EN 2019",
+      name: "ALTSTADT HQ",
+      blurb:
+        "Quatre missions derrière une porte anonyme, à deux minutes du Rathaus — cachées au grand jour dans le plus long comptoir du monde.",
+      heroAlt:
+        "L'entrée anonyme du bureau de terrain Altstadt de Cipher Division",
+      hoursNote:
+        "La dernière mission démarre 90 minutes avant la fermeture. Les jours fériés suivent les horaires du samedi.",
+      bookCta: "Réserver à Altstadt HQ",
+      ubahn: "Heinrich-Heine-Allee (U70–U79), 4 min à pied.",
+      tram: "703/706/712–715 jusqu'au Rathaus, 2 min.",
+      car: "Parkhaus Altstadt (Grabbeplatz), 3 min — nous validons 2 heures pour toute réservation de mission.",
+      bike: "Arceaux juste devant la porte anonyme. Repérez la plaque en laiton.",
+      loungeEyebrow: "LE SALON SAFEHOUSE",
+      loungeHeading: "DÉBRIEFING AUTOUR D'UNE ALTBIER",
+      loungeBody:
+        "Chaque mission à Altstadt HQ se termine au Safehouse — notre salon maison avec de l'Altbier locale à la pression, du café d'un torréfacteur situé deux rues plus loin et la photo de votre équipe imprimée en avis de recherche. Restez aussi longtemps que vous le souhaitez ; l'équipe suivante entre par un autre couloir.",
+      loungeNote:
+        "Réservé aux agents en mission. Les réservations de groupe peuvent privatiser toute la salle.",
+      loungeAlt1: "Le salon Safehouse avec de l'Altbier à la pression",
+      loungeAlt2:
+        "Des photos d'équipe en avis de recherche sur le mur du Safehouse",
+    },
+    hafen: {
+      eyebrow: "BUREAU DE TERRAIN B · FONDÉ EN 2023",
+      name: "BUREAU MEDIENHAFEN",
+      blurb:
+        "Trois missions grand format dans un entrepôt reconverti entre les bâtiments Gehry et le Rhin — conçues pour les grandes équipes et les opérations longues.",
+      heroAlt:
+        "L'entrepôt reconverti abritant le bureau Medienhafen, au bord du port",
+      hoursNote:
+        "Signal Lost dure 90 minutes — le dernier départ a lieu 2 heures avant la fermeture. Les jours fériés suivent les horaires du samedi.",
+      bookCta: "Réserver au Medienhafen",
+      ubahn: "Völklinger Straße (U71–U83) + 10 min de marche.",
+      tram: "706/708/709 jusqu'à Stadttor, 6 min à pied le long du port de plaisance.",
+      car: "Parking sur place derrière l'entrepôt — gratuit pour les agents en mission, code du portail dans votre e-mail de confirmation.",
+      bike: "Arceaux couverts à l'entrée du quai de chargement.",
+      loungeEyebrow: "LA CANTINE DU PORT",
+      loungeHeading: "DÉBRIEFING AU BORD DE L'EAU",
+      loungeBody:
+        "La cantine du Bureau s'ouvre sur le port de plaisance : espresso et boissons fraîches avant votre briefing, tables avec vue sur le port pour le débriefing ensuite. Les opérations d'entreprise disposent de la mezzanine — écran de classement, traiteur des halles du Hafen et place pour 60 personnes.",
+      loungeNote:
+        "Ouvert aux agents en mission et à leurs officiers traitants. Privatisation complète possible pour les soirées.",
+      loungeAlt1:
+        "La cantine du port avec des tables donnant sur le port de plaisance",
+      loungeAlt2: "La mezzanine aménagée pour un débriefing d'entreprise",
+    },
+  },
+
+  contact: {
+    eyebrow: "CANAL SÉCURISÉ",
+    heading: "PRENDRE CONTACT",
+    intro:
+      "Modifications de réservation, projets de groupe, objets trouvés, presse — un seul formulaire atteint les deux bureaux de terrain. Nous répondons sous un jour ouvré.",
+    formEyebrow: "FORMULAIRE DE TRANSMISSION CHIFFRÉ",
+    name: "Nom",
+    namePlaceholder: "Votre nom",
+    email: "E-mail",
+    emailPlaceholder: "you@email.com",
+    phone: "Téléphone",
+    phoneOptional: "(facultatif)",
+    phonePlaceholder: "+49 …",
+    office: "Bureau de terrain",
+    officeAny: "Peu importe",
+    officeAltstadt: "Altstadt HQ",
+    officeHafen: "Bureau Medienhafen",
+    message: "Message",
+    messagePlaceholder: "Comment pouvons-nous vous aider ?",
+    consent:
+      "J'accepte que Cipher Division conserve ce message pour répondre à ma demande, conformément à la politique de confidentialité.",
+    consentLinkText: "politique de confidentialité",
+    error:
+      "Renseignez votre nom, un e-mail valide, un message et la case de consentement — puis transmettez à nouveau.",
+    submit: "Transmettre le message",
+    sentHeading: "TRANSMISSION REÇUE",
+    sentBody:
+      "Un officier traitant répond sous un jour ouvré. Urgences le jour de la mission : appelez directement votre bureau de terrain — les numéros sont à droite.",
+    officeDetails: "Détails du bureau →",
+    mapBoth: "CARTE INTÉGRÉE · LES DEUX BUREAUX DE TERRAIN",
+    beforeYouWrite: "AVANT D'ÉCRIRE",
+    beforeYouWriteBody:
+      "La plupart des questions — report, âge minimum, niveaux de peur, accessibilité — trouvent leur réponse dans la FAQ de briefing. Pour vérifier le solde d'un bon cadeau, le téléphone reste le plus rapide.",
+    faqLinkText: "FAQ de briefing",
+  },
+
+  events: {
+    eyebrow: "OPÉRATIONS DE GROUPE",
+    heading: "DÉPLOYEZ TOUTE VOTRE UNITÉ",
+    intro:
+      "Jusqu'à quatre missions se déroulent en parallèle dans nos deux bureaux de terrain — 28 agents à la même heure de départ, avec le salon réservé pour votre débriefing. Les unités plus grandes tournent par vagues.",
+    requestQuote: "Demander un devis",
+    blocks: {
+      corporate: {
+        title: "ÉVÉNEMENTS D'ENTREPRISE",
+        body: "Le séminaire dont on parle encore après. Missions en parallèle avec classement en direct, un débriefing animé sur la façon dont votre équipe communique vraiment sous pression, et le salon réservé pour un verre ensuite. Facturation, partenaires traiteurs et réservation compatible NDA inclus.",
+        price: "À PARTIR DE 32 € / AGENT · 8–120 PERSONNES · TARIFS JOURNÉE EN SEMAINE DISPONIBLES",
+        imageAlt: "Une équipe fête son évasion dans le salon",
+      },
+      celebration: {
+        title: "OPÉRATIONS ENTERREMENT DE VIE",
+        body: "Placez l'invité d'honneur au cœur du complot : une introduction de mission personnalisée avec son nom dans le briefing, une photo d'avis de recherche encadrée à emporter et, en option, un débriefing au prosecco dans le salon. Petit avertissement — les salles d'horreur ont déjà mis fin à des fiançailles. (Une fois. Paraît-il.)",
+        price: "À PARTIR DE 30 € / AGENT · L'INVITÉ D'HONNEUR JOUE GRATUITEMENT DÈS 10 AGENTS",
+        imageAlt: "Un groupe en tenue de mission avant son briefing",
+      },
+      student: {
+        title: "DIVISIONS ÉTUDIANTES",
+        body: "Tarif unique du dimanche au jeudi sur présentation d'une carte étudiante valide — pas de chasse aux coupons, pas de petits caractères. Parfait pour saboter un groupe de révision, régler les rivalités de résidence et les associations qui prennent la soirée jeux beaucoup trop au sérieux.",
+        price: "FORFAIT 25 € / AGENT · DIM–JEU · CARTE VÉRIFIÉE À L'ENTRÉE",
+        imageAlt: "Un groupe d'étudiants rassemblé autour d'une énigme",
+      },
+      seasonal: {
+        title: "OPÉRATIONS SAISONNIÈRES",
+        body: "Fêtes de fin d'année d'entreprise, prises de contrôle d'Halloween avec versions horreur rallongées, et nos sessions du Nouvel An « Final Countdown » où chaque mission se termine à minuit. Les opérations saisonnières sont complètes 6–8 semaines à l'avance — anticipez.",
+        price: "DEVIS SUR MESURE · LES DEUX BUREAUX PRIVATISABLES À PARTIR DE 1 900 € / SOIRÉE",
+        imageAlt: "Une salle décorée pour une fête saisonnière dans le bureau de terrain",
+      },
+    },
+    form: {
+      dialogLabel: "Demander un devis",
+      /** "DEMANDE DE DEVIS · OP-CORP" */
+      eyebrow: "DEMANDE DE DEVIS · {topic}",
+      heading: "PARLEZ-NOUS DE VOTRE UNITÉ",
+      close: "Fermer",
+      date: "Date souhaitée",
+      size: "Taille du groupe",
+      budget: "Budget (env.)",
+      budgetUnsure: "Pas encore décidé",
+      budgetU500: "Moins de 500 €",
+      budget500: "500 € – 1 000 €",
+      budget1000: "1 000 € – 2 500 €",
+      budget2500: "2 500 €+",
+      email: "E-mail professionnel",
+      emailPlaceholder: "you@company.com",
+      notes: "Autre chose ?",
+      notesPlaceholder:
+        "Occasion, traiteur, tolérance à la peur variable, besoins d'accessibilité…",
+      submit: "Envoyer la demande — réponse sous un jour ouvré",
+      error:
+        "Indiquez un e-mail professionnel valide et une taille de groupe comprise entre 8 et 120.",
+      sentHeading: "DEMANDE REÇUE",
+      /** "{email}" falls back to a generic phrase when none was given. */
+      sentBody:
+        "Notre équipe opérationnelle répond sous un jour ouvré avec un plan et un devis sur mesure. Surveillez {email} — et votre dossier spam, nous avons l'air suspects.",
+      sentFallbackEmail: "votre boîte de réception",
+    },
+  },
+
+  vouchers: {
+    eyebrow: "BONS CADEAUX",
+    heading: "RECRUTEZ QUELQU'UN QUE VOUS AIMEZ",
+    intro:
+      "Un dossier de mission scellé, livré par e-mail en quelques minutes ou sous forme de fichier imprimable. Valable 3 ans, utilisable sur n'importe quelle mission dans l'un ou l'autre bureau de terrain.",
+    tiersLabel: "Formules de bon cadeau",
+    tiers: {
+      duo: {
+        name: "DOSSIER DUO",
+        desc: "Une mission pour deux agents. N'importe quelle salle, n'importe quel bureau — le premier ordre de mission classique.",
+      },
+      squad: {
+        name: "DOSSIER ÉQUIPE",
+        desc: "Une opération à quatre agents. Assez de bras pour les grandes salles, moins cher par tête.",
+      },
+      open: {
+        name: "MONTANT LIBRE",
+        desc: "Un bon d'une valeur de 50 € à 200 €. À dépenser en missions, en options ou au salon.",
+        priceLabel: "Vous choisissez",
+      },
+    },
+    personalizeLabel: "Personnalisez votre bon cadeau",
+    personalizeHeading: "PERSONNALISEZ LE DOSSIER",
+    amount: "Montant",
+    recipientName: "Nom du destinataire",
+    recipientPlaceholder: "Futur agent",
+    yourMessage: "Votre message",
+    /** "(84 caractères restants)" */
+    charactersLeft: "({n} caractères restants)",
+    messagePlaceholder: "Votre première mission, si vous l'acceptez…",
+    delivery: "Livraison",
+    deliveryLabel: "Mode de livraison",
+    emailTitle: "E-mail instantané",
+    emailDesc:
+      "Dossier scellé dans sa boîte de réception en quelques minutes — ou programmé pour la date de votre choix.",
+    pdfTitle: "PDF imprimable",
+    pdfDesc: "Design de dossier au format A5, prêt à plier dans une enveloppe. Vous imprimez, vous remettez.",
+    /** "Acheter ce bon cadeau — 84 €" */
+    buy: "Acheter ce bon cadeau — {price}",
+    previewLabel: "Aperçu du bon cadeau",
+    /** "APERÇU EN DIRECT · LIVRAISON PAR E-MAIL" */
+    previewEyebrow: "APERÇU EN DIRECT · {delivery}",
+    deliveryEmail: "LIVRAISON PAR E-MAIL",
+    deliveryPdf: "PDF IMPRIMABLE",
+    topSecret: "TOP SECRET",
+    /** "BON DE MISSION · DOSSIER DUO" */
+    previewTier: "BON DE MISSION · {tier}",
+    previewNameFallback: "AGENT [NOM]",
+    previewMessageFallback:
+      "Votre première mission, si vous l'acceptez, vous attend derrière une porte anonyme à Düsseldorf.",
+    redemptionEyebrow: "COMMENT UTILISER LE BON",
+    redemption1:
+      "La personne choisit n'importe quelle mission et n'importe quel créneau dans la console de réservation.",
+    redemption1LinkText: "la console de réservation",
+    redemption2:
+      "Le code du bon est saisi à l'étape 4 — sa valeur est déduite du total instantanément.",
+    redemption3:
+      "Le solde restant demeure sur le code pour la prochaine fois. Valable 3 ans à compter de l'achat.",
+  },
+
+  missionPage: {
+    breadcrumbLabel: "Fil d'Ariane",
+    breadcrumbHome: "ACCUEIL",
+    breadcrumbFiles: "DOSSIERS",
+    galleryLabel: "Galerie de la mission",
+    /** "PIÈCE A-01 CHAMBRE FORTE" */
+    evidence: "PIÈCE {label}",
+    showShot: "Afficher {label}",
+    shotVault: "A-01 CHAMBRE FORTE",
+    shotCorridor: "A-02 COULOIR",
+    shotOffice: "A-03 BUREAU",
+    shotTeam: "A-04 ÉQUIPE",
+    /** "4,9 · 612 débriefings" */
+    ratingSummary: "{rating} · {count} débriefings",
+    ratingAria: "{rating} étoiles sur 5",
+    /** "Réserver cette mission — à partir de 28 €" */
+    bookFrom: "Réserver cette mission — à partir de {price} €",
+    giftVoucher: "Offrir en bon cadeau",
+    agents: "AGENTS",
+    duration: "DURÉE",
+    durationUnit: "MIN",
+    minAge: "ÂGE MINIMUM",
+    fearLevel: "NIVEAU DE PEUR",
+    difficulty: "DIFFICULTÉ",
+    /** "3,5 / 5" */
+    difficultyValue: "{value} / 5",
+    languages: "LANGUES",
+    accessibilityDefault:
+      "Les notes d'accessibilité de cette mission sont disponibles sur demande — appelez votre bureau de terrain et nous les parcourrons avec vous à l'avance.",
+    briefingLabel: "Briefing de mission",
+    briefingEyebrow: "BRIEFING DE MISSION",
+    stillsEyebrow: "CLICHÉS DE SURVEILLANCE",
+    stillAlt: "Photo de plateau de la mission",
+    /** "DÉBRIEFINGS RÉCENTS · CD-01" */
+    recentDebriefs: "DÉBRIEFINGS RÉCENTS · {code}",
+    relatedLabel: "Missions liées",
+    relatedEyebrow: "DOSSIERS LIÉS",
+    /** "2–5 AGENTS · 75 MIN · MEDIENHAFEN" */
+    relatedMeta: "{players} AGENTS · {duration} MIN · {office}",
+    /** "À partir de 28 €/agent" */
+    stickyFrom: "À partir de {price} €/agent",
+    stickyCta: "Vérifier les disponibilités",
+    comingSoonNote:
+      "Ce dossier est encore classé. La réservation ouvrira à la déclassification de la mission.",
+    detail: {
+      "CD-01": {
+        heading: "SOIXANTE MINUTES D'OBSCURITÉ",
+        synopsis:
+          "Ce soir à 23:47, la chambre forte privée de la Rheinbank bascule sur son générateur de secours pendant exactement soixante minutes. Le bien de notre client — un registre capable de briser trois carrières et de déclencher une guerre — se trouve dans le coffre 7. Vous êtes l'équipe. La panne est votre fenêtre. Quand la lumière reviendra, vous n'aurez jamais été là.",
+        briefing1:
+          "Vous entrez par le couloir de service au moment où le générateur démarre. À partir de là, c'est vous contre les systèmes homme-mort de la banque : un sol codé en pression, une serrure à cadran que personne n'a crochetée depuis quarante ans, et un poste de sécurité censé être vide. Blackout est notre mission la plus réservée — rythme de casse, zéro sursaut, et un final impliquant une porte de chambre forte de deux tonnes dont les agents parlent pendant des semaines.",
+        briefing2:
+          "Conçue pour les équipes mixtes : des parcours d'énigmes parallèles font que personne ne reste à regarder. Les débutants s'échappent environ une fois sur deux. Les vétérans visent le record du bureau — 41:12, établi par une équipe de comptables.",
+        accessibility:
+          "Entièrement de plain-pied. Un passage à ramper dispose d'un itinéraire alternatif ; les effets stroboscopiques peuvent être désactivés sur demande au briefing. Les agents malentendants reçoivent toutes les informations audio à l'écrit.",
+        review1:
+          "« La révélation de la porte du coffre nous a tous les six coupé le souffle. Les énigmes sont justes — difficiles, mais jamais aléatoires. »",
+        review1By: "AGENT T. · JUIL. 2026",
+        review2:
+          "« Fait en duo — intense mais faisable. Les indices du maître du jeu tombaient au bon moment, jamais condescendants. »",
+        review2By: "AGENT R. · JUIN 2026",
+      },
+    },
+  },
 };

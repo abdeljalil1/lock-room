@@ -319,4 +319,291 @@ export const en = {
     terms: "Terms",
     adminAccess: "FIELD OFFICE ACCESS",
   },
+
+  locations: {
+    shared: {
+      coordinates: "COORDINATES",
+      hours: "HOURS OF OPERATION",
+      routes: "INFILTRATION ROUTES",
+      missionsHere: "MISSIONS AT THIS OFFICE",
+      /** "MAP EMBED · 51.2254° N, 6.7723° E" */
+      mapEmbed: "MAP EMBED · {coords}",
+      monThu: "MON – THU",
+      friday: "FRIDAY",
+      saturday: "SATURDAY",
+      sunday: "SUNDAY",
+      ubahn: "U-Bahn:",
+      tram: "Tram:",
+      car: "Car:",
+      bike: "Bike:",
+      /** "2–6 AGENTS · 60 MIN · FEAR 2/5" */
+      roomMeta: "{players} AGENTS · {duration} MIN · FEAR {fear}/5",
+      roomMetaSoon: "DECLASSIFIED {eta}",
+    },
+    altstadt: {
+      eyebrow: "FIELD OFFICE A · EST. 2019",
+      name: "ALTSTADT HQ",
+      blurb:
+        "Four missions behind an unmarked door, two minutes from the Rathaus — hidden in plain sight in the longest bar in the world.",
+      heroAlt: "The unmarked entrance to Cipher Division's Altstadt field office",
+      hoursNote:
+        "Last mission starts 90 minutes before close. Public holidays run Saturday hours.",
+      bookCta: "Book at Altstadt HQ",
+      ubahn: "Heinrich-Heine-Allee (U70–U79), 4 min on foot.",
+      tram: "703/706/712–715 to Rathaus, 2 min.",
+      car: "Parkhaus Altstadt (Grabbeplatz), 3 min — we validate 2 hours for mission bookings.",
+      bike: "Racks directly outside the unmarked door. Look for the brass plate.",
+      loungeEyebrow: "THE SAFEHOUSE LOUNGE",
+      loungeHeading: "DEBRIEF OVER ALTBIER",
+      loungeBody:
+        "Every mission at Altstadt HQ ends in the Safehouse — our in-house lounge with local Altbier on tap, coffee from a roaster two streets over, and your team photo printed as a wanted poster. Stay as long as you like; the next crew enters through a different corridor.",
+      loungeNote: "Open to playing agents only. Group bookings can reserve the whole room.",
+      loungeAlt1: "The Safehouse lounge with Altbier on tap",
+      loungeAlt2: "Wanted-poster team photos on the Safehouse wall",
+    },
+    hafen: {
+      eyebrow: "FIELD OFFICE B · EST. 2023",
+      name: "MEDIENHAFEN BUREAU",
+      blurb:
+        "Three large-format missions in a converted warehouse between the Gehry buildings and the Rhine — built for bigger crews and longer operations.",
+      heroAlt:
+        "The converted warehouse housing the Medienhafen bureau, beside the harbour",
+      hoursNote:
+        "Signal Lost runs 90 minutes — last start is 2 hours before close. Public holidays run Saturday hours.",
+      bookCta: "Book at Medienhafen",
+      ubahn: "Völklinger Straße (U71–U83) + 10 min walk.",
+      tram: "706/708/709 to Stadttor, 6 min on foot along the marina.",
+      car: "On-site lot behind the warehouse — free for playing agents, gate code in your confirmation email.",
+      bike: "Covered racks at the loading dock entrance.",
+      loungeEyebrow: "THE HARBOUR CANTEEN",
+      loungeHeading: "DEBRIEF ON THE WATER",
+      loungeBody:
+        "The Bureau's canteen opens onto the marina: espresso and cold drinks before your briefing, harbour-view tables for the debrief after. Corporate ops get the mezzanine — leaderboard screen, catering from the Hafen food halls, and room for 60.",
+      loungeNote:
+        "Open to playing agents and their handlers. Full venue hire available for evening events.",
+      loungeAlt1: "The harbour canteen with marina-view tables",
+      loungeAlt2: "The mezzanine set up for a corporate debrief",
+    },
+  },
+
+  contact: {
+    eyebrow: "SECURE CHANNEL",
+    heading: "MAKE CONTACT",
+    intro:
+      "Booking changes, group plans, lost property, press — one form reaches both field offices. We reply within one working day.",
+    formEyebrow: "ENCRYPTED TRANSMISSION FORM",
+    name: "Name",
+    namePlaceholder: "Your name",
+    email: "Email",
+    emailPlaceholder: "you@email.com",
+    phone: "Phone",
+    phoneOptional: "(optional)",
+    phonePlaceholder: "+49 …",
+    office: "Field office",
+    officeAny: "Either / not sure",
+    officeAltstadt: "Altstadt HQ",
+    officeHafen: "Medienhafen Bureau",
+    message: "Message",
+    messagePlaceholder: "What can we help with?",
+    consent:
+      "I agree that Cipher Division stores this message to answer my request, per the privacy policy.",
+    consentLinkText: "privacy policy",
+    error:
+      "Fill in your name, a valid email, a message, and the consent box — then transmit again.",
+    submit: "Transmit message",
+    sentHeading: "TRANSMISSION RECEIVED",
+    sentBody:
+      "A handler replies within one working day. Urgent day-of-mission issues: call your field office directly — numbers on the right.",
+    officeDetails: "Office details →",
+    mapBoth: "MAP EMBED · BOTH FIELD OFFICES",
+    beforeYouWrite: "BEFORE YOU WRITE",
+    beforeYouWriteBody:
+      "Most questions — rescheduling, age limits, fear levels, accessibility — are answered in the briefing FAQ. Voucher balance checks go fastest by phone.",
+    faqLinkText: "briefing FAQ",
+  },
+
+  events: {
+    eyebrow: "GROUP OPERATIONS",
+    heading: "DEPLOY YOUR WHOLE UNIT",
+    intro:
+      "Up to four missions run in parallel across our two field offices — 28 agents at the same start time, with the lounge reserved for your debrief. Larger units rotate in waves.",
+    requestQuote: "Request a quote",
+    blocks: {
+      corporate: {
+        title: "CORPORATE TEAM EVENTS",
+        body: "The offsite people actually talk about afterwards. Parallel missions with live leaderboard, a facilitated debrief on how your team really communicates under pressure, and the lounge reserved for drinks after. Invoicing, catering partners and NDA-friendly booking included.",
+        price: "FROM €32 / AGENT · 8–120 PEOPLE · WEEKDAY DAYTIME RATES AVAILABLE",
+        imageAlt: "A team celebrating an escape in the lounge",
+      },
+      celebration: {
+        title: "BACHELOR & BACHELORETTE OPS",
+        body: "Put the guest of honour at the centre of the conspiracy: a personalised mission intro with their name in the briefing, a framed wanted-poster photo to take home, and optional prosecco debrief in the lounge. Fair warning — the horror rooms have ended engagements. (Once. Allegedly.)",
+        price: "FROM €30 / AGENT · GUEST OF HONOUR PLAYS FREE FROM 10 AGENTS",
+        imageAlt: "A celebration group in mission gear before their briefing",
+      },
+      student: {
+        title: "STUDENT DIVISIONS",
+        body: "Flat rate Sunday to Thursday with a valid student ID — no coupon hunting, no fine print. Perfect for study-group sabotage, dorm rivalries and societies that take game night far too seriously.",
+        price: "FLAT €25 / AGENT · SUN–THU · ID CHECKED AT THE DOOR",
+        imageAlt: "A student group gathered around a puzzle",
+      },
+      seasonal: {
+        title: "SEASONAL OPERATIONS",
+        body: 'Company holiday parties, Halloween takeovers with extended horror cuts, and our New Year "Final Countdown" runs where every mission ends at midnight. Seasonal ops book out 6–8 weeks ahead — move early.',
+        price: "CUSTOM QUOTES · BOTH OFFICES BOOKABLE EXCLUSIVELY FROM €1,900 / EVENING",
+        imageAlt: "A seasonal party setup in the field office",
+      },
+    },
+    form: {
+      dialogLabel: "Request a quote",
+      /** "QUOTE REQUEST · OP-CORP" */
+      eyebrow: "QUOTE REQUEST · {topic}",
+      heading: "TELL US ABOUT YOUR UNIT",
+      close: "Close",
+      date: "Preferred date",
+      size: "Group size",
+      budget: "Budget (approx.)",
+      budgetUnsure: "Not sure yet",
+      budgetU500: "Under €500",
+      budget500: "€500 – €1,000",
+      budget1000: "€1,000 – €2,500",
+      budget2500: "€2,500+",
+      email: "Work email",
+      emailPlaceholder: "you@company.com",
+      notes: "Anything else?",
+      notesPlaceholder:
+        "Occasion, catering, mixed fear tolerance, accessibility needs…",
+      submit: "Send request — we reply within one working day",
+      error: "Add a valid work email and a group size between 8 and 120.",
+      sentHeading: "REQUEST RECEIVED",
+      /** "{email}" falls back to a generic phrase when none was given. */
+      sentBody:
+        "Our operations team replies within one working day with a tailored plan and quote. Check {email} — and your spam folder, we sound suspicious.",
+      sentFallbackEmail: "your inbox",
+    },
+  },
+
+  vouchers: {
+    eyebrow: "GIFT VOUCHERS",
+    heading: "RECRUIT SOMEONE YOU LOVE",
+    intro:
+      "A sealed mission dossier, delivered by email in minutes or as a printable file. Valid 3 years, redeemable on any mission at either field office.",
+    tiersLabel: "Voucher tiers",
+    tiers: {
+      duo: {
+        name: "DUO DOSSIER",
+        desc: "One mission for two agents. Any room, any office — the classic first assignment.",
+      },
+      squad: {
+        name: "SQUAD DOSSIER",
+        desc: "A four-agent operation. Enough hands for the big rooms, cheaper per head.",
+      },
+      open: {
+        name: "OPEN BUDGET",
+        desc: "A value voucher from €50 to €200. They spend it on missions, upgrades or the lounge.",
+        priceLabel: "You choose",
+      },
+    },
+    personalizeLabel: "Personalize your voucher",
+    personalizeHeading: "PERSONALIZE THE DOSSIER",
+    amount: "Amount",
+    recipientName: "Recipient's name",
+    recipientPlaceholder: "Agent-to-be",
+    yourMessage: "Your message",
+    /** "(84 characters left)" */
+    charactersLeft: "({n} characters left)",
+    messagePlaceholder: "Your first mission, should you choose to accept it…",
+    delivery: "Delivery",
+    deliveryLabel: "Delivery method",
+    emailTitle: "Instant email",
+    emailDesc:
+      "Sealed dossier in their inbox within minutes — or scheduled for a date you pick.",
+    pdfTitle: "Printable PDF",
+    pdfDesc: "A5 case-file design, ready to fold into an envelope. You print, you hand over.",
+    /** "Buy this voucher — €84" */
+    buy: "Buy this voucher — {price}",
+    previewLabel: "Voucher preview",
+    /** "LIVE PREVIEW · EMAIL DELIVERY" */
+    previewEyebrow: "LIVE PREVIEW · {delivery}",
+    deliveryEmail: "EMAIL DELIVERY",
+    deliveryPdf: "PRINTABLE PDF",
+    topSecret: "TOP SECRET",
+    /** "MISSION VOUCHER · DUO DOSSIER" */
+    previewTier: "MISSION VOUCHER · {tier}",
+    previewNameFallback: "AGENT [NAME]",
+    previewMessageFallback:
+      "Your first mission, should you choose to accept it, awaits at an unmarked door in Düsseldorf.",
+    redemptionEyebrow: "HOW REDEMPTION WORKS",
+    redemption1: "They pick any mission and timeslot at the booking console.",
+    redemption1LinkText: "the booking console",
+    redemption2:
+      "They enter the voucher code at step 4 — the value comes off the total instantly.",
+    redemption3:
+      "Leftover balance stays on the code for next time. Valid 3 years from purchase.",
+  },
+
+  missionPage: {
+    breadcrumbLabel: "Breadcrumb",
+    breadcrumbHome: "HOME",
+    breadcrumbFiles: "CASE FILES",
+    galleryLabel: "Mission gallery",
+    /** "EVIDENCE A-01 VAULT" */
+    evidence: "EVIDENCE {label}",
+    showShot: "Show {label}",
+    shotVault: "A-01 VAULT",
+    shotCorridor: "A-02 CORRIDOR",
+    shotOffice: "A-03 OFFICE",
+    shotTeam: "A-04 TEAM",
+    /** "4.9 · 612 debriefs" */
+    ratingSummary: "{rating} · {count} debriefs",
+    ratingAria: "{rating} out of 5 stars",
+    /** "Book this mission — from €28" */
+    bookFrom: "Book this mission — from €{price}",
+    giftVoucher: "Gift as a voucher",
+    agents: "AGENTS",
+    duration: "DURATION",
+    durationUnit: "MIN",
+    minAge: "MIN AGE",
+    fearLevel: "FEAR LEVEL",
+    difficulty: "DIFFICULTY",
+    /** "3.5 / 5" */
+    difficultyValue: "{value} / 5",
+    languages: "LANGUAGES",
+    accessibilityDefault:
+      "Accessibility notes for this mission are available on request — call your field office and we will walk you through it in advance.",
+    briefingLabel: "Mission briefing",
+    briefingEyebrow: "MISSION BRIEFING",
+    stillsEyebrow: "SURVEILLANCE STILLS",
+    stillAlt: "Set photograph from the mission",
+    /** "RECENT DEBRIEFS · CD-01" */
+    recentDebriefs: "RECENT DEBRIEFS · {code}",
+    relatedLabel: "Related missions",
+    relatedEyebrow: "RELATED CASE FILES",
+    /** "2–5 AGENTS · 75 MIN · MEDIENHAFEN" */
+    relatedMeta: "{players} AGENTS · {duration} MIN · {office}",
+    /** "From €28/agent" */
+    stickyFrom: "From €{price}/agent",
+    stickyCta: "Check availability",
+    comingSoonNote:
+      "This case file is still classified. Booking opens when the mission is declassified.",
+    detail: {
+      "CD-01": {
+        heading: "SIXTY MINUTES OF DARKNESS",
+        synopsis:
+          "At 23:47 tonight, the Rheinbank private vault switches to its backup generator for exactly sixty minutes. Our client's asset — a ledger that could end three careers and start one war — sits in deposit box 7. You are the crew. The blackout is your window. When the lights come back, you were never there.",
+        briefing1:
+          "You enter through the service corridor as the generator kicks in. From there it's you against the bank's dead-man systems: a pressure-coded floor, a rotary lock nobody has picked in forty years, and a security office that was supposed to be empty. Blackout is our most-booked mission — heist pacing, zero jump scares, and a finale involving a two-tonne vault door that agents talk about for weeks.",
+        briefing2:
+          "Built for mixed teams: parallel puzzle tracks mean nobody stands around watching. First-timers escape about half the time. Veterans chase the office record — 41:12, set by a crew of accountants.",
+        accessibility:
+          "Fully step-free. One crawl-through has an alternative route; strobe effects can be disabled on request at briefing. Hearing-impaired agents receive all audio intel in print.",
+        review1:
+          "“The vault door reveal got an actual gasp out of all six of us. Puzzles are fair — hard, but never random.”",
+        review1By: "AGENT T. · JUL 2026",
+        review2:
+          "“Did it as a duo — intense but doable. Game master hints were perfectly timed, never patronising.”",
+        review2By: "AGENT R. · JUN 2026",
+      },
+    },
+  },
 } as const;

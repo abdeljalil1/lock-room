@@ -320,4 +320,295 @@ export const de: Dictionary = {
     terms: "AGB",
     adminAccess: "ZUGANG FELDBÜRO",
   },
+
+  locations: {
+    shared: {
+      coordinates: "KOORDINATEN",
+      hours: "ÖFFNUNGSZEITEN",
+      routes: "ANFAHRTSWEGE",
+      missionsHere: "MISSIONEN IN DIESEM BÜRO",
+      /** "KARTENANSICHT · 51.2254° N, 6.7723° E" */
+      mapEmbed: "KARTENANSICHT · {coords}",
+      monThu: "MO – DO",
+      friday: "FREITAG",
+      saturday: "SAMSTAG",
+      sunday: "SONNTAG",
+      ubahn: "U-Bahn:",
+      tram: "Tram:",
+      car: "Auto:",
+      bike: "Fahrrad:",
+      /** "2–6 AGENTEN · 60 MIN · ANGST 2/5" */
+      roomMeta: "{players} AGENTEN · {duration} MIN · ANGST {fear}/5",
+      roomMetaSoon: "FREIGABE {eta}",
+    },
+    altstadt: {
+      eyebrow: "FELDBÜRO A · GEGR. 2019",
+      name: "ALTSTADT HQ",
+      blurb:
+        "Vier Missionen hinter einer unmarkierten Tür, zwei Minuten vom Rathaus entfernt — versteckt in aller Öffentlichkeit an der längsten Theke der Welt.",
+      heroAlt:
+        "Der unmarkierte Eingang zum Altstadt-Feldbüro der Cipher Division",
+      hoursNote:
+        "Die letzte Mission startet 90 Minuten vor Schließung. An Feiertagen gelten Samstagszeiten.",
+      bookCta: "Im Altstadt HQ buchen",
+      ubahn: "Heinrich-Heine-Allee (U70–U79), 4 Min. zu Fuß.",
+      tram: "703/706/712–715 bis Rathaus, 2 Min.",
+      car: "Parkhaus Altstadt (Grabbeplatz), 3 Min. — bei Missionsbuchungen übernehmen wir 2 Stunden.",
+      bike: "Fahrradständer direkt vor der unmarkierten Tür. Achten Sie auf das Messingschild.",
+      loungeEyebrow: "DIE SAFEHOUSE-LOUNGE",
+      loungeHeading: "DEBRIEFING BEI EINEM ALTBIER",
+      loungeBody:
+        "Jede Mission im Altstadt HQ endet im Safehouse — unserer hauseigenen Lounge mit lokalem Altbier vom Fass, Kaffee aus einer Rösterei zwei Straßen weiter und Ihrem Teamfoto als Fahndungsplakat. Bleiben Sie, solange Sie möchten; die nächste Crew kommt durch einen anderen Korridor herein.",
+      loungeNote:
+        "Nur für spielende Agenten. Gruppenbuchungen können den ganzen Raum reservieren.",
+      loungeAlt1: "Die Safehouse-Lounge mit Altbier vom Fass",
+      loungeAlt2: "Teamfotos als Fahndungsplakate an der Wand des Safehouse",
+    },
+    hafen: {
+      eyebrow: "FELDBÜRO B · GEGR. 2023",
+      name: "MEDIENHAFEN BÜRO",
+      blurb:
+        "Drei großformatige Missionen in einem umgebauten Lagerhaus zwischen den Gehry-Bauten und dem Rhein — gebaut für größere Teams und längere Operationen.",
+      heroAlt:
+        "Das umgebaute Lagerhaus mit dem Medienhafen-Büro, direkt am Hafen",
+      hoursNote:
+        "Signal Lost dauert 90 Minuten — der letzte Start ist 2 Stunden vor Schließung. An Feiertagen gelten Samstagszeiten.",
+      bookCta: "Im Medienhafen buchen",
+      ubahn: "Völklinger Straße (U71–U83) + 10 Min. Fußweg.",
+      tram: "706/708/709 bis Stadttor, 6 Min. zu Fuß am Yachthafen entlang.",
+      car: "Eigener Parkplatz hinter dem Lagerhaus — kostenlos für spielende Agenten, Torcode in Ihrer Bestätigungs-E-Mail.",
+      bike: "Überdachte Fahrradständer am Eingang der Laderampe.",
+      loungeEyebrow: "DIE HAFENKANTINE",
+      loungeHeading: "DEBRIEFING AM WASSER",
+      loungeBody:
+        "Die Kantine des Büros öffnet sich zum Yachthafen: Espresso und kalte Getränke vor Ihrem Briefing, Tische mit Hafenblick für das Debriefing danach. Firmen-Operationen bekommen das Zwischengeschoss — Leaderboard-Bildschirm, Catering aus den Markthallen im Hafen und Platz für 60 Personen.",
+      loungeNote:
+        "Offen für spielende Agenten und ihre Führungsoffiziere. Für Abendveranstaltungen ist die Anmietung des gesamten Standorts möglich.",
+      loungeAlt1: "Die Hafenkantine mit Tischen mit Blick auf den Yachthafen",
+      loungeAlt2: "Das Zwischengeschoss, hergerichtet für ein Firmen-Debriefing",
+    },
+  },
+
+  contact: {
+    eyebrow: "SICHERER KANAL",
+    heading: "KONTAKT AUFNEHMEN",
+    intro:
+      "Buchungsänderungen, Gruppenpläne, Fundsachen, Presse — ein Formular erreicht beide Feldbüros. Wir antworten innerhalb eines Werktags.",
+    formEyebrow: "VERSCHLÜSSELTES ÜBERTRAGUNGSFORMULAR",
+    name: "Name",
+    namePlaceholder: "Ihr Name",
+    email: "E-Mail",
+    emailPlaceholder: "you@email.com",
+    phone: "Telefon",
+    phoneOptional: "(optional)",
+    phonePlaceholder: "+49 …",
+    office: "Feldbüro",
+    officeAny: "Egal / unklar",
+    officeAltstadt: "Altstadt HQ",
+    officeHafen: "Medienhafen Büro",
+    message: "Nachricht",
+    messagePlaceholder: "Womit können wir helfen?",
+    consent:
+      "Ich bin damit einverstanden, dass Cipher Division diese Nachricht speichert, um meine Anfrage gemäß der Datenschutzerklärung zu beantworten.",
+    consentLinkText: "Datenschutzerklärung",
+    error:
+      "Geben Sie Namen, eine gültige E-Mail, eine Nachricht und die Einwilligung an — dann erneut senden.",
+    submit: "Nachricht senden",
+    sentHeading: "ÜBERTRAGUNG ERHALTEN",
+    sentBody:
+      "Ein Führungsoffizier antwortet innerhalb eines Werktags. Dringende Anliegen am Missionstag: Rufen Sie Ihr Feldbüro direkt an — die Nummern stehen rechts.",
+    officeDetails: "Bürodetails →",
+    mapBoth: "KARTENANSICHT · BEIDE FELDBÜROS",
+    beforeYouWrite: "BEVOR SIE SCHREIBEN",
+    beforeYouWriteBody:
+      "Die meisten Fragen — Umbuchung, Altersgrenzen, Angststufen, Barrierefreiheit — beantwortet das Briefing-FAQ. Gutscheinguthaben prüfen Sie am schnellsten telefonisch.",
+    faqLinkText: "Briefing-FAQ",
+  },
+
+  events: {
+    eyebrow: "GRUPPEN-OPERATIONEN",
+    heading: "SETZEN SIE IHRE GANZE EINHEIT EIN",
+    intro:
+      "Bis zu vier Missionen laufen parallel in unseren zwei Feldbüros — 28 Agenten mit derselben Startzeit, die Lounge ist für Ihr Debriefing reserviert. Größere Einheiten spielen in Wellen.",
+    requestQuote: "Angebot anfordern",
+    blocks: {
+      corporate: {
+        title: "FIRMEN-TEAMEVENTS",
+        body: "Das Offsite, über das man hinterher wirklich spricht. Parallele Missionen mit Live-Leaderboard, ein moderiertes Debriefing darüber, wie Ihr Team unter Druck tatsächlich kommuniziert, und die Lounge reserviert für Drinks danach. Rechnungsstellung, Catering-Partner und NDA-freundliche Buchung inklusive.",
+        price: "AB 32 € / AGENT · 8–120 PERSONEN · TAGESTARIFE UNTER DER WOCHE VERFÜGBAR",
+        imageAlt: "Ein Team feiert in der Lounge die geglückte Flucht",
+      },
+      celebration: {
+        title: "JUNGGESELLEN-OPERATIONEN",
+        body: "Stellen Sie den Ehrengast ins Zentrum der Verschwörung: ein personalisierter Missionsauftakt mit seinem Namen im Briefing, ein gerahmtes Fahndungsfoto zum Mitnehmen und auf Wunsch ein Prosecco-Debriefing in der Lounge. Kleine Warnung — die Horror-Räume haben schon Verlobungen beendet. (Einmal. Angeblich.)",
+        price: "AB 30 € / AGENT · EHRENGAST SPIELT AB 10 AGENTEN KOSTENLOS",
+        imageAlt: "Eine Feiergruppe in Missionsausrüstung vor ihrem Briefing",
+      },
+      student: {
+        title: "STUDENTEN-DIVISIONEN",
+        body: "Pauschaltarif von Sonntag bis Donnerstag mit gültigem Studierendenausweis — keine Gutscheinjagd, kein Kleingedrucktes. Perfekt für Sabotage in der Lerngruppe, Wohnheim-Rivalitäten und Vereine, die den Spieleabend viel zu ernst nehmen.",
+        price: "PAUSCHAL 25 € / AGENT · SO–DO · AUSWEISKONTROLLE AN DER TÜR",
+        imageAlt: "Eine Studentengruppe versammelt sich um ein Rätsel",
+      },
+      seasonal: {
+        title: "SAISONALE OPERATIONEN",
+        body: "Firmen-Weihnachtsfeiern, Halloween-Übernahmen mit verlängerten Horror-Fassungen und unsere Silvester-Läufe „Final Countdown“, bei denen jede Mission um Mitternacht endet. Saisonale Operationen sind 6–8 Wochen im Voraus ausgebucht — seien Sie früh dran.",
+        price: "INDIVIDUELLE ANGEBOTE · BEIDE BÜROS EXKLUSIV BUCHBAR AB 1.900 € / ABEND",
+        imageAlt: "Ein saisonaler Partyaufbau im Feldbüro",
+      },
+    },
+    form: {
+      dialogLabel: "Angebot anfordern",
+      /** "ANGEBOTSANFRAGE · OP-CORP" */
+      eyebrow: "ANGEBOTSANFRAGE · {topic}",
+      heading: "ERZÄHLEN SIE UNS VON IHRER EINHEIT",
+      close: "Schließen",
+      date: "Wunschtermin",
+      size: "Gruppengröße",
+      budget: "Budget (ca.)",
+      budgetUnsure: "Noch unklar",
+      budgetU500: "Unter 500 €",
+      budget500: "500 € – 1.000 €",
+      budget1000: "1.000 € – 2.500 €",
+      budget2500: "2.500 €+",
+      email: "Geschäftliche E-Mail",
+      emailPlaceholder: "you@company.com",
+      notes: "Sonstiges?",
+      notesPlaceholder:
+        "Anlass, Catering, unterschiedliche Angsttoleranz, Bedarf an Barrierefreiheit…",
+      submit: "Anfrage senden — Antwort innerhalb eines Werktags",
+      error:
+        "Geben Sie eine gültige geschäftliche E-Mail und eine Gruppengröße zwischen 8 und 120 an.",
+      sentHeading: "ANFRAGE ERHALTEN",
+      /** "{email}" falls back to a generic phrase when none was given. */
+      sentBody:
+        "Unser Operations-Team antwortet innerhalb eines Werktags mit einem maßgeschneiderten Plan und Angebot. Prüfen Sie {email} — und Ihren Spam-Ordner, wir klingen verdächtig.",
+      sentFallbackEmail: "Ihr Postfach",
+    },
+  },
+
+  vouchers: {
+    eyebrow: "GESCHENKGUTSCHEINE",
+    heading: "REKRUTIEREN SIE JEMANDEN, DEN SIE LIEBEN",
+    intro:
+      "Ein versiegeltes Missionsdossier, in Minuten per E-Mail oder als druckbare Datei. 3 Jahre gültig, einlösbar für jede Mission in beiden Feldbüros.",
+    tiersLabel: "Gutscheinstufen",
+    tiers: {
+      duo: {
+        name: "DUO-DOSSIER",
+        desc: "Eine Mission für zwei Agenten. Jeder Raum, jedes Büro — der klassische erste Auftrag.",
+      },
+      squad: {
+        name: "TEAM-DOSSIER",
+        desc: "Eine Operation für vier Agenten. Genug Hände für die großen Räume, günstiger pro Kopf.",
+      },
+      open: {
+        name: "FREIER BETRAG",
+        desc: "Ein Wertgutschein von 50 € bis 200 €. Einlösbar für Missionen, Upgrades oder die Lounge.",
+        priceLabel: "Sie entscheiden",
+      },
+    },
+    personalizeLabel: "Gutschein personalisieren",
+    personalizeHeading: "DAS DOSSIER PERSONALISIEREN",
+    amount: "Betrag",
+    recipientName: "Name des Empfängers",
+    recipientPlaceholder: "Künftiger Agent",
+    yourMessage: "Ihre Nachricht",
+    /** "(84 Zeichen übrig)" */
+    charactersLeft: "({n} Zeichen übrig)",
+    messagePlaceholder: "Ihre erste Mission, sollten Sie sie annehmen…",
+    delivery: "Zustellung",
+    deliveryLabel: "Zustellart",
+    emailTitle: "Sofort per E-Mail",
+    emailDesc:
+      "Versiegeltes Dossier innerhalb von Minuten im Postfach — oder terminiert auf ein Datum Ihrer Wahl.",
+    pdfTitle: "Druckbares PDF",
+    pdfDesc: "A5-Fallakten-Design, faltbereit für einen Umschlag. Sie drucken, Sie überreichen.",
+    /** "Diesen Gutschein kaufen — 84 €" */
+    buy: "Diesen Gutschein kaufen — {price}",
+    previewLabel: "Gutschein-Vorschau",
+    /** "LIVE-VORSCHAU · ZUSTELLUNG PER E-MAIL" */
+    previewEyebrow: "LIVE-VORSCHAU · {delivery}",
+    deliveryEmail: "ZUSTELLUNG PER E-MAIL",
+    deliveryPdf: "DRUCKBARES PDF",
+    topSecret: "STRENG GEHEIM",
+    /** "MISSIONSGUTSCHEIN · DUO-DOSSIER" */
+    previewTier: "MISSIONSGUTSCHEIN · {tier}",
+    previewNameFallback: "AGENT [NAME]",
+    previewMessageFallback:
+      "Ihre erste Mission, sollten Sie sie annehmen, wartet hinter einer unmarkierten Tür in Düsseldorf.",
+    redemptionEyebrow: "SO FUNKTIONIERT DIE EINLÖSUNG",
+    redemption1:
+      "Die beschenkte Person wählt in der Buchungskonsole eine beliebige Mission und einen Termin.",
+    redemption1LinkText: "der Buchungskonsole",
+    redemption2:
+      "Der Gutscheincode wird in Schritt 4 eingegeben — der Wert wird sofort vom Gesamtbetrag abgezogen.",
+    redemption3:
+      "Ein Restguthaben bleibt für das nächste Mal auf dem Code. 3 Jahre ab Kauf gültig.",
+  },
+
+  missionPage: {
+    breadcrumbLabel: "Brotkrumennavigation",
+    breadcrumbHome: "START",
+    breadcrumbFiles: "FALLAKTEN",
+    galleryLabel: "Missionsgalerie",
+    /** "BEWEISMITTEL A-01 TRESOR" */
+    evidence: "BEWEISMITTEL {label}",
+    showShot: "{label} anzeigen",
+    shotVault: "A-01 TRESOR",
+    shotCorridor: "A-02 KORRIDOR",
+    shotOffice: "A-03 BÜRO",
+    shotTeam: "A-04 TEAM",
+    /** "4,9 · 612 Debriefings" */
+    ratingSummary: "{rating} · {count} Debriefings",
+    ratingAria: "{rating} von 5 Sternen",
+    /** "Diese Mission buchen — ab 28 €" */
+    bookFrom: "Diese Mission buchen — ab {price} €",
+    giftVoucher: "Als Gutschein verschenken",
+    agents: "AGENTEN",
+    duration: "DAUER",
+    durationUnit: "MIN",
+    minAge: "MINDESTALTER",
+    fearLevel: "ANGSTSTUFE",
+    difficulty: "SCHWIERIGKEIT",
+    /** "3,5 / 5" */
+    difficultyValue: "{value} / 5",
+    languages: "SPRACHEN",
+    accessibilityDefault:
+      "Hinweise zur Barrierefreiheit für diese Mission erhalten Sie auf Anfrage — rufen Sie Ihr Feldbüro an und wir gehen sie vorab mit Ihnen durch.",
+    briefingLabel: "Missions-Briefing",
+    briefingEyebrow: "MISSIONS-BRIEFING",
+    stillsEyebrow: "ÜBERWACHUNGSBILDER",
+    stillAlt: "Setfoto aus der Mission",
+    /** "AKTUELLE DEBRIEFINGS · CD-01" */
+    recentDebriefs: "AKTUELLE DEBRIEFINGS · {code}",
+    relatedLabel: "Verwandte Missionen",
+    relatedEyebrow: "VERWANDTE FALLAKTEN",
+    /** "2–5 AGENTEN · 75 MIN · MEDIENHAFEN" */
+    relatedMeta: "{players} AGENTEN · {duration} MIN · {office}",
+    /** "Ab 28 €/Agent" */
+    stickyFrom: "Ab {price} €/Agent",
+    stickyCta: "Verfügbarkeit prüfen",
+    comingSoonNote:
+      "Diese Fallakte ist noch geheim. Die Buchung öffnet, sobald die Mission freigegeben ist.",
+    detail: {
+      "CD-01": {
+        heading: "SECHZIG MINUTEN DUNKELHEIT",
+        synopsis:
+          "Heute Nacht um 23:47 Uhr schaltet der Privattresor der Rheinbank für exakt sechzig Minuten auf den Notstromgenerator um. Das Objekt unseres Klienten — ein Kontobuch, das drei Karrieren beenden und einen Krieg auslösen könnte — liegt in Schließfach 7. Sie sind das Team. Der Stromausfall ist Ihr Zeitfenster. Wenn das Licht zurückkommt, waren Sie nie dort.",
+        briefing1:
+          "Sie betreten das Gebäude durch den Wartungskorridor, während der Generator anspringt. Von da an stehen Sie den Totmannsystemen der Bank gegenüber: ein druckcodierter Boden, ein Drehschloss, das seit vierzig Jahren niemand geknackt hat, und ein Sicherheitsbüro, das eigentlich leer sein sollte. Blackout ist unsere meistgebuchte Mission — Heist-Tempo, null Schreckmomente und ein Finale mit einer zwei Tonnen schweren Tresortür, über das Agenten wochenlang sprechen.",
+        briefing2:
+          "Gebaut für gemischte Teams: Parallele Rätselstränge sorgen dafür, dass niemand nur danebensteht. Erstteams schaffen es etwa in der Hälfte der Fälle. Veteranen jagen den Büro-Rekord — 41:12, aufgestellt von einer Crew Buchhalter.",
+        accessibility:
+          "Vollständig stufenlos. Für einen Krabbeldurchgang gibt es eine Alternativroute; Stroboskopeffekte können im Briefing auf Wunsch abgeschaltet werden. Hörgeschädigte Agenten erhalten alle Audio-Hinweise schriftlich.",
+        review1:
+          "„Die Enthüllung der Tresortür hat uns allen sechs ein echtes Luftschnappen entlockt. Die Rätsel sind fair — schwer, aber nie willkürlich.“",
+        review1By: "AGENT T. · JUL 2026",
+        review2:
+          "„Als Duo gespielt — intensiv, aber machbar. Die Hinweise des Spielleiters kamen perfekt getimt und nie belehrend.“",
+        review2By: "AGENT R. · JUN 2026",
+      },
+    },
+  },
 };
