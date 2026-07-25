@@ -1,19 +1,9 @@
 import { eyebrow } from "@/components/ui/styles";
-import { faqOrder } from "@/lib/data/faq";
+import { buildFaq } from "@/lib/data/faq";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 export function Faq({ dict }: { dict: Dictionary }) {
-  const groups = faqOrder.map((group) => ({
-    key: group.key,
-    label: dict.faq.groups[group.key].label,
-    items: (group.items as readonly string[]).map((itemKey) => {
-      const items = dict.faq.groups[group.key].items as Record<
-        string,
-        { q: string; a: string }
-      >;
-      return { key: itemKey, ...items[itemKey] };
-    }),
-  }));
+  const groups = buildFaq(dict);
 
   // Rich result eligibility for "questions, answered" style queries.
   const jsonLd = {
@@ -35,7 +25,11 @@ export function Faq({ dict }: { dict: Dictionary }) {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // `<` is escaped so a translation containing "</script>" cannot break
+        // out of the JSON-LD block.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
       <div className="flex flex-col gap-2.5">

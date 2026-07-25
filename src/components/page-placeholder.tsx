@@ -50,7 +50,10 @@ export async function PagePlaceholder({
     <>
       <SiteHeader locale={locale} dict={dict} active={active} />
 
-      <main className="gutter mx-auto flex min-h-[60vh] max-w-[900px] flex-col items-start justify-center gap-5 py-[clamp(64px,10vw,140px)]">
+      <main
+        id="main"
+        className="gutter mx-auto flex min-h-[60vh] max-w-[900px] flex-col items-start justify-center gap-5 py-[clamp(64px,10vw,140px)]"
+      >
         <span className={eyebrow}>{copy.eyebrow}</span>
         <h1 className="m-0 font-display text-[clamp(36px,6vw,72px)] font-bold tracking-[2px] text-ink">
           {title}

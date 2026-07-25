@@ -19,7 +19,7 @@ export function BookCta({ locale, dict }: { locale: Locale; dict: Dictionary }) 
         <p className="m-0 max-w-[480px] text-base text-ink-soft">{dict.bookCta.body}</p>
         <Link
           href={routes.booking(locale)}
-          className={cn(goldButton, "px-10 py-[18px] text-[17px]")}
+          className={cn(goldButton, "inline-flex px-10 py-[18px] text-[17px]")}
         >
           {dict.bookCta.cta}
         </Link>

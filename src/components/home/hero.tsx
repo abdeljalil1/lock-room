@@ -31,7 +31,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         className="absolute inset-0 bg-[linear-gradient(100deg,rgba(245,242,234,0.95)_0%,rgba(245,242,234,0.8)_45%,rgba(245,242,234,0.35)_100%)]"
       />
 
-      <div className="gutter relative mx-auto w-full max-w-[1440px] pt-24 pb-56 md:pb-24">
+      {/* On md+ the office-picker card is absolutely positioned bottom-right;
+          the trailing padding reserves its column so it cannot overlap the CTA
+          row at large root font sizes. */}
+      <div className="gutter relative mx-auto w-full max-w-[1440px] pt-24 pb-56 md:pb-24 md:pe-[320px]">
         <div className="flex max-w-[720px] animate-fade-up flex-col gap-[22px]">
           <span className="flex items-center gap-2.5 font-mono text-xs tracking-[3px] text-brass">
             <span
@@ -50,7 +53,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <div className="flex flex-wrap gap-3.5">
             <Link
               href={routes.booking(locale)}
-              className={cn(goldButton, "px-[30px] py-4 text-base")}
+              className={cn(goldButton, "inline-flex px-[30px] py-4 text-base")}
             >
               {dict.hero.bookCta}
             </Link>

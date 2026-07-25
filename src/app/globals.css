@@ -34,9 +34,12 @@
   --color-rule-soft: #e4decd;
   --color-success: #2f7a46;
 
-  /* The header collapses to a burger below this width (matches the design's
-     `max-width: 980px` media query). */
-  --breakpoint-desk: 981px;
+  /* The header collapses to a burger below this width. The design used 980px,
+     but the full desktop bar (nav + language switcher + CTA) does not fit
+     until ~1175px in French, whose nav labels are the longest — below that it
+     overflowed horizontally. Set at 1200 to keep ~25px of slack for font
+     metric variation. */
+  --breakpoint-desk: 1200px;
 
   --font-display: var(--font-big-shoulders), sans-serif;
   --font-sans: var(--font-instrument-sans), sans-serif;

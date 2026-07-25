@@ -9,7 +9,8 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /** Read back by `src/proxy.ts`, so a manual choice survives a visit to `/`. */
 function rememberLocale(locale: Locale) {
-  document.cookie = `NEXT_LOCALE=${locale};path=/;max-age=${COOKIE_MAX_AGE};samesite=lax`;
+  const secure = window.location.protocol === "https:" ? ";secure" : "";
+  document.cookie = `NEXT_LOCALE=${locale};path=/;max-age=${COOKIE_MAX_AGE};samesite=lax${secure}`;
 }
 
 interface LanguageSwitcherProps {

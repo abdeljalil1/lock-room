@@ -47,7 +47,7 @@ export function TrailerLauncher({ labels }: TrailerLauncherProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={cn(ghostButton, "cursor-pointer px-7 py-4 text-base")}
+        className={cn(ghostButton, "inline-flex cursor-pointer px-7 py-4 text-base")}
       >
         <span aria-hidden="true" className="text-xs">
           ▶

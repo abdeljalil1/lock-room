@@ -35,7 +35,7 @@ export function buildNav(locale: Locale, dict: Dictionary): NavItem[] {
       label: dict.nav.rooms,
       href: routes.missions(locale),
       children: bookableRooms.map((room) => ({
-        label: dict.rooms[room.code as keyof Dictionary["rooms"]].name,
+        label: dict.rooms[room.code].name,
         href: routes.mission(locale, room.code),
         code: room.code,
       })),

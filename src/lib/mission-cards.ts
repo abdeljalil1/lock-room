@@ -12,7 +12,7 @@ import { routes } from "./routes";
  */
 export function buildMissionCards(locale: Locale, dict: Dictionary): MissionCard[] {
   return rooms.map((room) => {
-    const copy = dict.rooms[room.code as keyof Dictionary["rooms"]];
+    const copy = dict.rooms[room.code];
     const comingSoon = Boolean(room.comingSoon);
 
     const tagLabel = comingSoon

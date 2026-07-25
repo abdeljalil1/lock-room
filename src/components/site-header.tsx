@@ -21,8 +21,15 @@ export function SiteHeader({ locale, dict, active }: SiteHeaderProps) {
   const mobileNav = buildMobileNav(locale, dict);
 
   return (
-    <header className="sticky top-0 z-[200] border-b border-edge/18 bg-paper/92 backdrop-blur-[12px]">
-      <div className="gutter mx-auto flex h-[72px] max-w-[1440px] items-center gap-7">
+    <header className="sticky top-0 z-[200] border-b border-edge/18">
+      {/* The translucent blur sits on its own layer. `backdrop-filter` on the
+          <header> itself would make it a containing block for position:fixed
+          descendants, which traps the mobile menu inside the 72px bar. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-paper/92 backdrop-blur-[12px]"
+      />
+      <div className="gutter mx-auto flex h-[72px] max-w-[1440px] items-center gap-4">
         <Link
           href={routes.home(locale)}
           aria-label={dict.common.homeAriaLabel}
@@ -48,7 +55,7 @@ export function SiteHeader({ locale, dict, active }: SiteHeaderProps) {
             so they need no client-side state. */}
         <nav
           aria-label={dict.nav.mainLabel}
-          className="ml-auto hidden items-center gap-0.5 desk:flex"
+          className="ml-auto hidden items-center desk:flex"
         >
           {nav.map((item) => (
             <div key={item.key} className="group relative">
@@ -56,7 +63,7 @@ export function SiteHeader({ locale, dict, active }: SiteHeaderProps) {
                 href={item.href}
                 aria-current={active === item.key ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2.5 text-[14.5px] font-medium hover:text-brass focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass",
+                  "inline-flex items-center gap-1.5 rounded-sm px-2.5 py-2.5 text-[14.5px] font-medium whitespace-nowrap hover:text-brass focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass",
                   active === item.key ? "text-brass" : "text-ink",
                 )}
               >

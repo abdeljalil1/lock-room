@@ -86,7 +86,10 @@ export function MobileMenu({ locale, items, bookingHref, labels }: MobileMenuPro
 
           <div className="mt-6 flex items-center gap-3 px-3">
             <LanguageSwitcher locale={locale} label={labels.language} size="roomy" />
-            <Link href={bookingHref} className={cn(goldButton, "flex-1 px-5 py-3.5 text-[15px]")}>
+            <Link
+              href={bookingHref}
+              className={cn(goldButton, "inline-flex flex-1 px-5 py-3.5 text-[15px]")}
+            >
               {labels.cta}
             </Link>
           </div>

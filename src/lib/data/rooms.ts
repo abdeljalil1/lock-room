@@ -1,3 +1,5 @@
+import type { Dictionary } from "@/lib/i18n/dictionaries";
+
 /**
  * Structural facts about each escape room. Everything here is
  * language-independent — the name, hook and image alt text live in the
@@ -16,8 +18,14 @@ export type RoomTag = "ADVENTURE" | "HORROR" | "COMING_SOON";
 /** 1 (tense) through 5 (live actors, darkness, sudden sound). */
 export type FearLevel = 1 | 2 | 3 | 4 | 5;
 
+/**
+ * Tied to the dictionaries, so adding a room without its translated name, hook
+ * and alt text is a compile error rather than a runtime crash during SSR.
+ */
+export type RoomCode = keyof Dictionary["rooms"];
+
 export interface Room {
-  code: string;
+  code: RoomCode;
   tag: RoomTag;
   fear: FearLevel;
   players: string;

@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The exported Claude Design bundle: reference material, not our code, and
+    // not built or deployed. Linting it fails `npm run lint` on rules that
+    // apply to its throwaway prototyping runtime.
+    "Cipher Division Escape Room/**",
   ]),
 ]);
 

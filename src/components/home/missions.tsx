@@ -112,7 +112,7 @@ export function Missions({
         {visible.map((card) => (
           <article
             key={card.code}
-            className="relative flex flex-col overflow-hidden rounded-md border border-edge/18 bg-white transition-[transform,border-color] duration-250 hover:-translate-y-1 hover:border-edge/45"
+            className="group relative flex flex-col overflow-hidden rounded-md border border-edge/18 bg-white transition-[transform,border-color] duration-250 hover:-translate-y-1 hover:border-edge/45"
           >
             <div className="flex items-center justify-between border-b border-dashed border-edge/25 px-[18px] py-3">
               <span className="font-mono text-[10.5px] tracking-[2px] text-ink-muted">
@@ -161,11 +161,13 @@ export function Missions({
                 {card.name}
               </h3>
 
-              {/* Redaction bar: the hook is blacked out until hover. Devices
-                  without hover get it revealed outright. */}
+              {/* Redaction bar: the hook is blacked out until hover. It also
+                  reveals when anything in the card takes keyboard focus — the
+                  text is otherwise unreadable for sighted keyboard users — and
+                  outright on devices with no hover at all. */}
               <p
                 title={labels.declassifyHint}
-                className="m-0 cursor-default rounded-[2px] bg-ink-soft text-sm leading-relaxed text-transparent transition-all duration-350 hover:bg-transparent hover:text-ink-soft [@media(hover:none)]:bg-transparent [@media(hover:none)]:text-ink-soft"
+                className="m-0 cursor-default rounded-[2px] bg-ink-soft text-sm leading-relaxed text-transparent transition-all duration-350 group-focus-within:bg-transparent group-focus-within:text-ink-soft hover:bg-transparent hover:text-ink-soft [@media(hover:none)]:bg-transparent [@media(hover:none)]:text-ink-soft"
               >
                 {card.hook}
               </p>

@@ -1,6 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { CookieBanner } from "@/components/cookie-banner";
 import { Agency } from "@/components/home/agency";
 import { AwardsBar } from "@/components/home/awards-bar";
 import { BookCta } from "@/components/home/book-cta";
@@ -13,8 +13,25 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { pageMetadata } from "@/lib/metadata";
 import { buildMissionCards } from "@/lib/mission-cards";
-import { routes } from "@/lib/routes";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+
+  const dict = await getDictionary(locale);
+  return pageMetadata({
+    locale,
+    title: dict.meta.title,
+    description: dict.meta.description,
+    absoluteTitle: true,
+  });
+}
 
 export default async function HomePage({
   params,
@@ -30,7 +47,7 @@ export default async function HomePage({
     <>
       <SiteHeader locale={locale} dict={dict} active="home" />
 
-      <main>
+      <main id="main">
         <Hero locale={locale} dict={dict} />
         <AwardsBar dict={dict} />
         <Agency locale={locale} dict={dict} />
@@ -61,17 +78,6 @@ export default async function HomePage({
       </main>
 
       <SiteFooter locale={locale} dict={dict} />
-
-      <CookieBanner
-        detailsHref={routes.privacy(locale)}
-        labels={{
-          region: dict.cookies.label,
-          body: dict.cookies.body,
-          details: dict.cookies.details,
-          decline: dict.cookies.decline,
-          accept: dict.cookies.accept,
-        }}
-      />
     </>
   );
 }
